@@ -1,0 +1,76 @@
+---
+pagetitle: "SYRCLE agreement"
+toc: false
+page-layout: full
+---
+
+::: {.hero}
+::: {.hero-text}
+# Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool
+
+When two teams assess the same animal study, do they reach the same judgments?
+
+Matheus Gallas-Lopes and John P. A. Ioannidis
+
+[Read the preregistration](preregistration.qmd){.btn .btn-primary}
+:::
+
+::: {.hero-figure}
+| SYRCLE item | Team A | Team B |
+|:--|:-:|:-:|
+| Sequence generation | [Unclear]{.j .unclear} | [Unclear]{.j .unclear} |
+| Baseline characteristics | [Low]{.j .low} | [Unclear]{.j .unclear} |
+| Random housing | [Unclear]{.j .unclear} | [High]{.j .high} |
+| Incomplete outcome data | [Low]{.j .low} | [Low]{.j .low} |
+
+[Invented example of one study judged by two teams. Not study data.]{.note}
+:::
+:::
+
+## Stages of the study
+
+Each stage will have its own report, with the data, the code and the figures.
+
+::: {.stages}
+::: {.stage}
+### 1. Search
+Find preclinical meta-analyses that used SYRCLE's tool.
+
+[Search run on 25 December 2026. Report in preparation.]{.status .current}
+:::
+
+::: {.stage}
+### 2. Shared references
+Find pairs of reviews that cite the same primary studies.
+
+[Not started]{.status}
+:::
+
+::: {.stage}
+### 3. Independence
+Remove pairs with shared authors or published more than 12 months apart.
+
+[Not started]{.status}
+:::
+
+::: {.stage}
+### 4. Screening
+Check each review, and then each pair, against the eligibility criteria.
+
+[Not started]{.status}
+:::
+
+::: {.stage}
+### 5. Data extraction
+Collect the judgments that each review gave to the shared studies.
+
+[Not started]{.status}
+:::
+
+::: {.stage}
+### 6. Analysis
+Measure the agreement for each SYRCLE item.
+
+[Not started]{.status}
+:::
+:::

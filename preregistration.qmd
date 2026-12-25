@@ -1,0 +1,22 @@
+---
+title: "Preregistration"
+---
+
+The study plan was registered on the [Open Science Framework](https://doi.org/10.17605/OSF.IO/V7CUS) before the final search. Any change made after registration is listed in the repository, in `documentation/decisions.md`.
+
+[View on OSF](https://doi.org/10.17605/OSF.IO/V7CUS){.btn .btn-primary} [Download the PDF](documentation/preregistration.pdf){.btn .btn-outline-primary}
+
+## Objectives
+
+**Primary.** To assess the agreement between risk-of-bias judgments assigned to the same primary animal studies by two or more preclinical meta-analysis teams using SYRCLE's tool or adaptations of it.
+
+**Secondary.**
+
+- Identify the SYRCLE items with the lowest agreement and describe the frequency and types of disagreements.
+- Examine, in a random subset of shared primary studies, the extent to which different reviews included the same experiments, intervention comparisons and outcomes.
+
+## Full document
+
+```{=html}
+<iframe src="documentation/preregistration.pdf" title="Preregistration document" class="pdf"></iframe>
+```

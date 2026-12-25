@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: docs            # GitHub Pages reads this folder
+  execute-dir: project        # paths start at the project root
+  render:
+    - index.qmd
+    - preregistration.qmd
+    - about.qmd
+    - reports/*.qmd
+  resources:
+    - documentation/preregistration.pdf
+    - .nojekyll               # tells GitHub Pages to serve the files as they are
+
+website:
+  title: "SYRCLE agreement"
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Preregistration
+        href: preregistration.qmd
+      - text: About
+        href: about.qmd
+  page-footer:
+    left: "Meta-Research Innovation Center at Stanford (METRICS)"
+    right: "Code: MIT. Data and text: CC BY 4.0."
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    code-fold: true           # code is hidden until the reader opens it
+    code-summary: "Show code"

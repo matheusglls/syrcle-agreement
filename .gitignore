@@ -1,0 +1,14 @@
+# Copyrighted material: PDFs, full texts, supplements, abstracts
+data/private/
+
+# Passwords and keys
+.Renviron
+
+# Temporary files from R, Quarto and macOS
+.Rproj.user/
+.Rhistory
+.RData
+.quarto/
+.DS_Store
+
+/.quarto/

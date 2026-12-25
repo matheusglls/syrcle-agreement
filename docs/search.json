@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "SYRCLE’s tool is widely used to assess the risk of bias of animal studies. Little is known about how often different review teams agree when they apply it to the same study. We compare judgments already published in preclinical meta-analyses. We measure agreement between teams, not which team is correct."
+  },
+  {
+    "objectID": "about.html#the-study",
+    "href": "about.html#the-study",
+    "title": "About",
+    "section": "",
+    "text": "SYRCLE’s tool is widely used to assess the risk of bias of animal studies. Little is known about how often different review teams agree when they apply it to the same study. We compare judgments already published in preclinical meta-analyses. We measure agreement between teams, not which team is correct."
+  },
+  {
+    "objectID": "about.html#authors",
+    "href": "about.html#authors",
+    "title": "About",
+    "section": "Authors",
+    "text": "Authors\nMatheus Gallas-Lopes (ORCID)\nMeta-Research Innovation Center at Stanford (METRICS), Stanford University\nJohn P. A. Ioannidis (ORCID)\nMeta-Research Innovation Center at Stanford (METRICS), Departments of Medicine, of Epidemiology and Population Health, and of Biomedical Data Science, Stanford University"
+  },
+  {
+    "objectID": "about.html#open-materials",
+    "href": "about.html#open-materials",
+    "title": "About",
+    "section": "Open materials",
+    "text": "Open materials\nThe data, code and decisions of each stage are shared in the project repository. Full texts, supplementary files and abstracts of the articles are not shared because they may be under copyright."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About",
+    "section": "Contact",
+    "text": "Contact\nMatheus Gallas-Lopes, mgallas@stanford.edu"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool",
+    "section": "",
+    "text": "When two teams assess the same animal study, do they reach the same judgments?\nMatheus Gallas-Lopes and John P. A. Ioannidis\nRead the preregistration\n\n\n\n\n\n\n\n\n\n\nSYRCLE item\nTeam A\nTeam B\n\n\n\n\nSequence generation\nUnclear\nUnclear\n\n\nBaseline characteristics\nLow\nUnclear\n\n\nRandom housing\nUnclear\nHigh\n\n\nIncomplete outcome data\nLow\nLow\n\n\n\nInvented example of one study judged by two teams. Not study data."
+  },
+  {
+    "objectID": "index.html#stages-of-the-study",
+    "href": "index.html#stages-of-the-study",
+    "title": "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool",
+    "section": "Stages of the study",
+    "text": "Stages of the study\nEach stage will have its own report, with the data, the code and the figures.\n\n\n1. Search\nFind preclinical meta-analyses that used SYRCLE’s tool.\nSearch run on 25 December 2026. Report in preparation.\n\n\n2. Shared references\nFind pairs of reviews that cite the same primary studies.\nNot started\n\n\n3. Independence\nRemove pairs with shared authors or published more than 12 months apart.\nNot started\n\n\n4. Screening\nCheck each review, and then each pair, against the eligibility criteria.\nNot started\n\n\n5. Data extraction\nCollect the judgments that each review gave to the shared studies.\nNot started\n\n\n6. Analysis\nMeasure the agreement for each SYRCLE item.\nNot started"
+  },
+  {
+    "objectID": "preregistration.html",
+    "href": "preregistration.html",
+    "title": "Preregistration",
+    "section": "",
+    "text": "The study plan was registered on the Open Science Framework before the final search. Any change made after registration is listed in the repository, in documentation/decisions.md.\nView on OSF Download the PDF"
+  },
+  {
+    "objectID": "preregistration.html#objectives",
+    "href": "preregistration.html#objectives",
+    "title": "Preregistration",
+    "section": "Objectives",
+    "text": "Objectives\nPrimary. To assess the agreement between risk-of-bias judgments assigned to the same primary animal studies by two or more preclinical meta-analysis teams using SYRCLE’s tool or adaptations of it.\nSecondary.\n\nIdentify the SYRCLE items with the lowest agreement and describe the frequency and types of disagreements.\nExamine, in a random subset of shared primary studies, the extent to which different reviews included the same experiments, intervention comparisons and outcomes."
+  },
+  {
+    "objectID": "preregistration.html#full-document",
+    "href": "preregistration.html#full-document",
+    "title": "Preregistration",
+    "section": "Full document",
+    "text": "Full document"
+  }
+]

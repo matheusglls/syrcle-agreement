@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool"
+type: dataset
+authors:
+  - family-names: Gallas-Lopes
+    given-names: Matheus
+    orcid: "https://orcid.org/0000-0001-5375-2335"
+    affiliation: "Meta-Research Innovation Center at Stanford (METRICS), Stanford University"
+  - family-names: Ioannidis
+    given-names: "John P. A."
+    orcid: "https://orcid.org/0000-0003-3118-6859"
+    affiliation: "Meta-Research Innovation Center at Stanford (METRICS), Stanford University"
+keywords:
+  - risk of bias
+  - SYRCLE
+  - animal studies
+  - meta-analysis
+  - meta-research
+  - inter-rater agreement
+identifiers:
+  - type: doi
+    value: 10.17605/OSF.IO/V7CUS
+    description: Preregistration

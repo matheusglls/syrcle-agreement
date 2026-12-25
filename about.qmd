@@ -1,0 +1,23 @@
+---
+title: "About"
+---
+
+## The study
+
+SYRCLE's tool is widely used to assess the risk of bias of animal studies. Little is known about how often different review teams agree when they apply it to the same study. We compare judgments already published in preclinical meta-analyses. We measure agreement between teams, not which team is correct.
+
+## Authors
+
+**Matheus Gallas-Lopes** ([ORCID](https://orcid.org/0000-0001-5375-2335))\
+Meta-Research Innovation Center at Stanford (METRICS), Stanford University
+
+**John P. A. Ioannidis** ([ORCID](https://orcid.org/0000-0003-3118-6859))\
+Meta-Research Innovation Center at Stanford (METRICS), Departments of Medicine, of Epidemiology and Population Health, and of Biomedical Data Science, Stanford University
+
+## Open materials
+
+The data, code and decisions of each stage are shared in the project repository. Full texts, supplementary files and abstracts of the articles are not shared because they may be under copyright.
+
+## Contact
+
+Matheus Gallas-Lopes, [mgallas@stanford.edu](mailto:mgallas@stanford.edu)
