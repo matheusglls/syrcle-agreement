@@ -36,7 +36,7 @@ Each stage will have its own report, with the data, the code and the figures.
 ### 1. Search
 Find preclinical meta-analyses that used SYRCLE's tool.
 
-[Search run on 25 December 2026. Report in preparation.]{.status .current}
+[See the report](reports/01_search.qmd){.status .current}
 :::
 
 ::: {.stage}

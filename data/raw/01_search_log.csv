@@ -1,4 +1,4 @@
 strategy,query,records,run_at
-mention,"SYRCLE AND (TITLE_ABS:""meta-analysis"" OR TITLE_ABS:""meta-analyses"" OR TITLE_ABS:""meta analysis"") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR",1389,2026-12-25 14:44 PST
-full_name,"(""Systematic Review Centre for Laboratory Animal Experimentation"" OR ""Systematic Review Center for Laboratory Animal Experimentation"") AND (TITLE_ABS:""meta-analysis"" OR TITLE_ABS:""meta-analyses"" OR TITLE_ABS:""meta analysis"") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR",768,2026-12-25 14:44 PST
-citation,"CITES:24667063_MED AND (TITLE_ABS:""meta-analysis"" OR TITLE_ABS:""meta-analyses"" OR TITLE_ABS:""meta analysis"") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR",1758,2026-12-25 14:44 PST
+mention,"SYRCLE AND (TITLE_ABS:""meta-analysis"" OR TITLE_ABS:""meta-analyses"" OR TITLE_ABS:""meta analysis"") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR",1389,2026-12-25 15:00 PST
+full_name,"(""Systematic Review Centre for Laboratory Animal Experimentation"" OR ""Systematic Review Center for Laboratory Animal Experimentation"") AND (TITLE_ABS:""meta-analysis"" OR TITLE_ABS:""meta-analyses"" OR TITLE_ABS:""meta analysis"") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR",768,2026-12-25 15:00 PST
+citation,"CITES:24667063_MED AND (TITLE_ABS:""meta-analysis"" OR TITLE_ABS:""meta-analyses"" OR TITLE_ABS:""meta analysis"") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR",1758,2026-12-25 15:00 PST

@@ -1,0 +1,168 @@
+---
+title: "1. Search"
+subtitle: "Which preclinical meta-analyses may have used SYRCLE's tool?"
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(dplyr)      # tables
+library(stringr)    # text
+library(readr)      # read csv files
+library(ggplot2)    # figures
+library(patchwork)  # join two plots into one figure
+library(ggiraph)    # show values on mouse over
+library(reactable)  # searchable table
+
+reviews    <- read_csv("data/raw/01_reviews.csv", col_types = cols(id = "c", pmid = "c"))
+search_log <- read_csv("data/raw/01_search_log.csv", show_col_types = FALSE)
+
+reviews <- reviews |>
+  mutate(
+    year    = as.integer(format(first_date, "%Y")),
+    title   = str_remove_all(title, "<[^>]+>"),  # remove italics tags
+    journal = str_remove(journal, " : .*|\\.$"), # keep the short journal name
+    access  = if_else(open_access == "Y", "Open access", "Not open access")
+  )
+
+red  <- "#8c1515"
+grey <- "#b5b9b9"
+theme_set(theme_minimal(base_size = 13) +
+            theme(panel.grid.minor = element_blank(),
+                  panel.grid.major.y = element_blank(),
+                  legend.position = "top", legend.justification = "left"))
+
+# Turn a plot into an interactive figure
+make_interactive <- function(plot, height) {
+  girafe(ggobj = plot, width_svg = 8, height_svg = height,
+         options = list(opts_hover(css = "opacity:0.7;"),
+                        opts_toolbar(saveaspng = FALSE)))
+}
+```
+
+We searched Europe PMC on `r str_sub(search_log$run_at[1], 1, 10)` and found **`r format(nrow(reviews), big.mark = ",")` records**. These are candidates. Whether each one is an eligible meta-analysis is checked later, during screening.
+
+## How we searched
+
+We used three searches because no single one finds every article. All of them were limited to articles with "meta-analysis" (or a variation) in the title or abstract, published from 26 March 2014 (the date of SYRCLE's tool) to 25 December 2026. Preprints were excluded.
+
+```{r}
+#| label: tbl-queries
+#| tbl-colwidths: [22, 10, 68]
+#| tbl-cap: "The three searches. The query is the exact text sent to Europe PMC."
+search_log |>
+  mutate(strategy = c("Mentions SYRCLE", "Mentions the full name of SYRCLE", "Cites Hooijmans et al. (2014)"),
+         query = paste0("`", query, "`")) |>
+  select(Search = strategy, Records = records, Query = query) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+## Results
+
+```{r}
+#| label: fig-overlap
+#| fig-cap: "Records found by each combination of searches. Each row is one combination, and the filled circles show the searches that found those records. Every record is counted once."
+combinations <- reviews |>
+  count(mention, full_name, citation) |>
+  arrange(n) |>
+  mutate(row = row_number())
+
+# Left: which searches. One circle per search and combination.
+circles <- bind_rows(
+  combinations |> transmute(row, search = "Mentions\nSYRCLE", found = mention),
+  combinations |> transmute(row, search = "Mentions\nfull name", found = full_name),
+  combinations |> transmute(row, search = "Cites\nHooijmans", found = citation)
+) |>
+  mutate(search = factor(search, unique(search)))
+
+left <- ggplot(circles, aes(search, row, fill = found)) +
+  geom_point(shape = 21, size = 5, colour = "grey55") +
+  scale_fill_manual(values = c("white", red), guide = "none") +
+  scale_x_discrete(position = "top") +
+  scale_y_continuous(breaks = NULL, limits = c(0.5, 7.5)) +
+  labs(x = NULL, y = NULL) +
+  theme(panel.grid = element_blank())
+
+# Right: how many records
+right <- ggplot(combinations, aes(n, row)) +
+  geom_col_interactive(aes(tooltip = paste(n, "records"), data_id = row),
+                       orientation = "y", width = 0.6, fill = red) +
+  geom_text(aes(label = n), hjust = -0.2) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
+  scale_y_continuous(breaks = NULL, limits = c(0.5, 7.5)) +
+  labs(x = "Records", y = NULL)
+
+make_interactive(left + right + plot_layout(widths = c(1, 2)) +
+                   plot_annotation(title = "Records found by each search"), height = 4.5)
+```
+
+```{r}
+#| label: fig-year
+#| fig-cap: "Records by year of first publication and access in Europe PMC. The first year starts on 26 March 2014 and the last ends on 25 December 2026."
+by_year <- count(reviews, year, access)
+
+plot_year <- ggplot(by_year, aes(year, n, fill = access)) +
+  geom_col_interactive(aes(tooltip = paste0(year, ", ", tolower(access), ": ", n),
+                           data_id = paste(year, access)), width = 0.75) +
+  scale_fill_manual(values = c("Open access" = red, "Not open access" = grey)) +
+  scale_x_continuous(breaks = seq(2014, 2026, 2)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Year of first publication", y = "Records", fill = NULL,
+       title = "Records by year") +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_line(colour = "grey90"))
+
+make_interactive(plot_year, height = 4.5)
+```
+
+```{r}
+#| label: fig-journals
+#| fig-cap: !expr 'paste0("The 15 journals with the most records. The records come from ", n_distinct(reviews$journal), " journals in total.")'
+top_journals <- reviews |>
+  count(journal, sort = TRUE) |>
+  slice_head(n = 15)
+
+plot_journals <- ggplot(top_journals, aes(n, reorder(journal, n))) +
+  geom_segment(aes(x = 0, xend = n), colour = grey) +
+  geom_point_interactive(aes(tooltip = paste(n, "records"), data_id = journal),
+                         size = 4, colour = red) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Records", y = NULL, title = "Journals with the most records") +
+  theme(plot.title.position = "plot")
+
+make_interactive(plot_journals, height = 5.3)
+```
+
+## Explore the records
+
+Type in the boxes to filter the table. The title opens the article.
+
+```{r}
+#| label: records
+records <- reviews |>
+  arrange(desc(first_date)) |>
+  mutate(link = if_else(is.na(doi),
+                        paste0("https://europepmc.org/article/", source, "/", id),
+                        paste0("https://doi.org/", doi)))
+
+records |>
+  select(year, title, journal, access) |>
+  reactable(
+    filterable = TRUE, defaultPageSize = 10,
+    columns = list(
+      year    = colDef(name = "Year", width = 80),
+      title   = colDef(name = "Title", minWidth = 300,
+                       cell = \(value, row) htmltools::a(value, href = records$link[row])),
+      journal = colDef(name = "Journal", minWidth = 150),
+      access  = colDef(name = "Access", width = 150)
+    )
+  )
+```
+
+## Files
+
+- Code of the search: `scripts/01_search.R`
+- Records: `data/raw/01_reviews.csv`
+- Log with the queries: `data/raw/01_search_log.csv`
+
+The meaning of each column is in `documentation/data_dictionary.md`.

@@ -19,6 +19,10 @@ website:
         href: index.qmd
       - text: Preregistration
         href: preregistration.qmd
+      - text: Stages
+        menu:
+          - text: "1. Search"
+            href: reports/01_search.qmd
       - text: About
         href: about.qmd
   page-footer:

@@ -1,5 +1,75 @@
 [
   {
+    "objectID": "reports/01_search.html",
+    "href": "reports/01_search.html",
+    "title": "1. Search",
+    "section": "",
+    "text": "Show code\nlibrary(dplyr)      # tables\nlibrary(stringr)    # text\nlibrary(readr)      # read csv files\nlibrary(ggplot2)    # figures\nlibrary(patchwork)  # join two plots into one figure\nlibrary(ggiraph)    # show values on mouse over\nlibrary(reactable)  # searchable table\n\nreviews    &lt;- read_csv(\"data/raw/01_reviews.csv\", col_types = cols(id = \"c\", pmid = \"c\"))\nsearch_log &lt;- read_csv(\"data/raw/01_search_log.csv\", show_col_types = FALSE)\n\nreviews &lt;- reviews |&gt;\n  mutate(\n    year    = as.integer(format(first_date, \"%Y\")),\n    title   = str_remove_all(title, \"&lt;[^&gt;]+&gt;\"),  # remove italics tags\n    journal = str_remove(journal, \" : .*|\\\\.$\"), # keep the short journal name\n    access  = if_else(open_access == \"Y\", \"Open access\", \"Not open access\")\n  )\n\nred  &lt;- \"#8c1515\"\ngrey &lt;- \"#b5b9b9\"\ntheme_set(theme_minimal(base_size = 13) +\n            theme(panel.grid.minor = element_blank(),\n                  panel.grid.major.y = element_blank(),\n                  legend.position = \"top\", legend.justification = \"left\"))\n\n# Turn a plot into an interactive figure\nmake_interactive &lt;- function(plot, height) {\n  girafe(ggobj = plot, width_svg = 8, height_svg = height,\n         options = list(opts_hover(css = \"opacity:0.7;\"),\n                        opts_toolbar(saveaspng = FALSE)))\n}\nWe searched Europe PMC on 2026-12-25 and found 2,151 records. These are candidates. Whether each one is an eligible meta-analysis is checked later, during screening."
+  },
+  {
+    "objectID": "reports/01_search.html#how-we-searched",
+    "href": "reports/01_search.html#how-we-searched",
+    "title": "1. Search",
+    "section": "How we searched",
+    "text": "How we searched\nWe used three searches because no single one finds every article. All of them were limited to articles with “meta-analysis” (or a variation) in the title or abstract, published from 26 March 2014 (the date of SYRCLE’s tool) to 25 December 2026. Preprints were excluded.\n\n\nShow code\nsearch_log |&gt;\n  mutate(strategy = c(\"Mentions SYRCLE\", \"Mentions the full name of SYRCLE\", \"Cites Hooijmans et al. (2014)\"),\n         query = paste0(\"`\", query, \"`\")) |&gt;\n  select(Search = strategy, Records = records, Query = query) |&gt;\n  knitr::kable(format.args = list(big.mark = \",\"))\n\n\n\n\nTable 1: The three searches. The query is the exact text sent to Europe PMC.\n\n\n\n\n\n\n\n\n\n\n\nSearch\nRecords\nQuery\n\n\n\n\nMentions SYRCLE\n1,389\nSYRCLE AND (TITLE_ABS:\"meta-analysis\" OR TITLE_ABS:\"meta-analyses\" OR TITLE_ABS:\"meta analysis\") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR\n\n\nMentions the full name of SYRCLE\n768\n(\"Systematic Review Centre for Laboratory Animal Experimentation\" OR \"Systematic Review Center for Laboratory Animal Experimentation\") AND (TITLE_ABS:\"meta-analysis\" OR TITLE_ABS:\"meta-analyses\" OR TITLE_ABS:\"meta analysis\") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR\n\n\nCites Hooijmans et al. (2014)\n1,758\nCITES:24667063_MED AND (TITLE_ABS:\"meta-analysis\" OR TITLE_ABS:\"meta-analyses\" OR TITLE_ABS:\"meta analysis\") AND FIRST_PDATE:[2014-03-26 TO 2026-12-25] NOT SRC:PPR"
+  },
+  {
+    "objectID": "reports/01_search.html#results",
+    "href": "reports/01_search.html#results",
+    "title": "1. Search",
+    "section": "Results",
+    "text": "Results\n\n\nShow code\ncombinations &lt;- reviews |&gt;\n  count(mention, full_name, citation) |&gt;\n  arrange(n) |&gt;\n  mutate(row = row_number())\n\n# Left: which searches. One circle per search and combination.\ncircles &lt;- bind_rows(\n  combinations |&gt; transmute(row, search = \"Mentions\\nSYRCLE\", found = mention),\n  combinations |&gt; transmute(row, search = \"Mentions\\nfull name\", found = full_name),\n  combinations |&gt; transmute(row, search = \"Cites\\nHooijmans\", found = citation)\n) |&gt;\n  mutate(search = factor(search, unique(search)))\n\nleft &lt;- ggplot(circles, aes(search, row, fill = found)) +\n  geom_point(shape = 21, size = 5, colour = \"grey55\") +\n  scale_fill_manual(values = c(\"white\", red), guide = \"none\") +\n  scale_x_discrete(position = \"top\") +\n  scale_y_continuous(breaks = NULL, limits = c(0.5, 7.5)) +\n  labs(x = NULL, y = NULL) +\n  theme(panel.grid = element_blank())\n\n# Right: how many records\nright &lt;- ggplot(combinations, aes(n, row)) +\n  geom_col_interactive(aes(tooltip = paste(n, \"records\"), data_id = row),\n                       orientation = \"y\", width = 0.6, fill = red) +\n  geom_text(aes(label = n), hjust = -0.2) +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +\n  scale_y_continuous(breaks = NULL, limits = c(0.5, 7.5)) +\n  labs(x = \"Records\", y = NULL)\n\nmake_interactive(left + right + plot_layout(widths = c(1, 2)) +\n                   plot_annotation(title = \"Records found by each search\"), height = 4.5)\n\n\n\n\n\n\n\n\nFigure 1: Records found by each combination of searches. Each row is one combination, and the filled circles show the searches that found those records. Every record is counted once.\n\n\n\n\n\n\nShow code\nby_year &lt;- count(reviews, year, access)\n\nplot_year &lt;- ggplot(by_year, aes(year, n, fill = access)) +\n  geom_col_interactive(aes(tooltip = paste0(year, \", \", tolower(access), \": \", n),\n                           data_id = paste(year, access)), width = 0.75) +\n  scale_fill_manual(values = c(\"Open access\" = red, \"Not open access\" = grey)) +\n  scale_x_continuous(breaks = seq(2014, 2026, 2)) +\n  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +\n  labs(x = \"Year of first publication\", y = \"Records\", fill = NULL,\n       title = \"Records by year\") +\n  theme(panel.grid.major.x = element_blank(),\n        panel.grid.major.y = element_line(colour = \"grey90\"))\n\nmake_interactive(plot_year, height = 4.5)\n\n\n\n\n\n\n\n\nFigure 2: Records by year of first publication and access in Europe PMC. The first year starts on 26 March 2014 and the last ends on 25 December 2026.\n\n\n\n\n\n\nShow code\ntop_journals &lt;- reviews |&gt;\n  count(journal, sort = TRUE) |&gt;\n  slice_head(n = 15)\n\nplot_journals &lt;- ggplot(top_journals, aes(n, reorder(journal, n))) +\n  geom_segment(aes(x = 0, xend = n), colour = grey) +\n  geom_point_interactive(aes(tooltip = paste(n, \"records\"), data_id = journal),\n                         size = 4, colour = red) +\n  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +\n  labs(x = \"Records\", y = NULL, title = \"Journals with the most records\") +\n  theme(plot.title.position = \"plot\")\n\nmake_interactive(plot_journals, height = 5.3)\n\n\n\n\n\n\n\n\nFigure 3: The 15 journals with the most records. The records come from 766 journals in total."
+  },
+  {
+    "objectID": "reports/01_search.html#explore-the-records",
+    "href": "reports/01_search.html#explore-the-records",
+    "title": "1. Search",
+    "section": "Explore the records",
+    "text": "Explore the records\nType in the boxes to filter the table. The title opens the article.\n\n\nShow code\nrecords &lt;- reviews |&gt;\n  arrange(desc(first_date)) |&gt;\n  mutate(link = if_else(is.na(doi),\n                        paste0(\"https://europepmc.org/article/\", source, \"/\", id),\n                        paste0(\"https://doi.org/\", doi)))\n\nrecords |&gt;\n  select(year, title, journal, access) |&gt;\n  reactable(\n    filterable = TRUE, defaultPageSize = 10,\n    columns = list(\n      year    = colDef(name = \"Year\", width = 80),\n      title   = colDef(name = \"Title\", minWidth = 300,\n                       cell = \\(value, row) htmltools::a(value, href = records$link[row])),\n      journal = colDef(name = \"Journal\", minWidth = 150),\n      access  = colDef(name = \"Access\", width = 150)\n    )\n  )"
+  },
+  {
+    "objectID": "reports/01_search.html#files",
+    "href": "reports/01_search.html#files",
+    "title": "1. Search",
+    "section": "Files",
+    "text": "Files\n\nCode of the search: scripts/01_search.R\nRecords: data/raw/01_reviews.csv\nLog with the queries: data/raw/01_search_log.csv\n\nThe meaning of each column is in documentation/data_dictionary.md."
+  },
+  {
+    "objectID": "preregistration.html",
+    "href": "preregistration.html",
+    "title": "Preregistration",
+    "section": "",
+    "text": "The study plan was registered on the Open Science Framework before the final search. Any change made after registration is listed in the repository, in documentation/decisions.md.\nView on OSF Download the PDF"
+  },
+  {
+    "objectID": "preregistration.html#objectives",
+    "href": "preregistration.html#objectives",
+    "title": "Preregistration",
+    "section": "Objectives",
+    "text": "Objectives\nPrimary. To assess the agreement between risk-of-bias judgments assigned to the same primary animal studies by two or more preclinical meta-analysis teams using SYRCLE’s tool or adaptations of it.\nSecondary.\n\nIdentify the SYRCLE items with the lowest agreement and describe the frequency and types of disagreements.\nExamine, in a random subset of shared primary studies, the extent to which different reviews included the same experiments, intervention comparisons and outcomes."
+  },
+  {
+    "objectID": "preregistration.html#full-document",
+    "href": "preregistration.html#full-document",
+    "title": "Preregistration",
+    "section": "Full document",
+    "text": "Full document"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool",
+    "section": "",
+    "text": "When two teams assess the same animal study, do they reach the same judgments?\nMatheus Gallas-Lopes and John P. A. Ioannidis\nRead the preregistration\n\n\n\n\n\n\n\n\n\n\nSYRCLE item\nTeam A\nTeam B\n\n\n\n\nSequence generation\nUnclear\nUnclear\n\n\nBaseline characteristics\nLow\nUnclear\n\n\nRandom housing\nUnclear\nHigh\n\n\nIncomplete outcome data\nLow\nLow\n\n\n\nInvented example of one study judged by two teams. Not study data."
+  },
+  {
+    "objectID": "index.html#stages-of-the-study",
+    "href": "index.html#stages-of-the-study",
+    "title": "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool",
+    "section": "Stages of the study",
+    "text": "Stages of the study\nEach stage will have its own report, with the data, the code and the figures.\n\n\n1. Search\nFind preclinical meta-analyses that used SYRCLE’s tool.\nSee the report\n\n\n2. Shared references\nFind pairs of reviews that cite the same primary studies.\nNot started\n\n\n3. Independence\nRemove pairs with shared authors or published more than 12 months apart.\nNot started\n\n\n4. Screening\nCheck each review, and then each pair, against the eligibility criteria.\nNot started\n\n\n5. Data extraction\nCollect the judgments that each review gave to the shared studies.\nNot started\n\n\n6. Analysis\nMeasure the agreement for each SYRCLE item.\nNot started"
+  },
+  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
@@ -33,40 +103,5 @@
     "title": "About",
     "section": "Contact",
     "text": "Contact\nMatheus Gallas-Lopes, mgallas@stanford.edu"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool",
-    "section": "",
-    "text": "When two teams assess the same animal study, do they reach the same judgments?\nMatheus Gallas-Lopes and John P. A. Ioannidis\nRead the preregistration\n\n\n\n\n\n\n\n\n\n\nSYRCLE item\nTeam A\nTeam B\n\n\n\n\nSequence generation\nUnclear\nUnclear\n\n\nBaseline characteristics\nLow\nUnclear\n\n\nRandom housing\nUnclear\nHigh\n\n\nIncomplete outcome data\nLow\nLow\n\n\n\nInvented example of one study judged by two teams. Not study data."
-  },
-  {
-    "objectID": "index.html#stages-of-the-study",
-    "href": "index.html#stages-of-the-study",
-    "title": "Agreement of risk-of-bias assessments across preclinical meta-analyses using the SYRCLE tool",
-    "section": "Stages of the study",
-    "text": "Stages of the study\nEach stage will have its own report, with the data, the code and the figures.\n\n\n1. Search\nFind preclinical meta-analyses that used SYRCLE’s tool.\nSearch run on 25 December 2026. Report in preparation.\n\n\n2. Shared references\nFind pairs of reviews that cite the same primary studies.\nNot started\n\n\n3. Independence\nRemove pairs with shared authors or published more than 12 months apart.\nNot started\n\n\n4. Screening\nCheck each review, and then each pair, against the eligibility criteria.\nNot started\n\n\n5. Data extraction\nCollect the judgments that each review gave to the shared studies.\nNot started\n\n\n6. Analysis\nMeasure the agreement for each SYRCLE item.\nNot started"
-  },
-  {
-    "objectID": "preregistration.html",
-    "href": "preregistration.html",
-    "title": "Preregistration",
-    "section": "",
-    "text": "The study plan was registered on the Open Science Framework before the final search. Any change made after registration is listed in the repository, in documentation/decisions.md.\nView on OSF Download the PDF"
-  },
-  {
-    "objectID": "preregistration.html#objectives",
-    "href": "preregistration.html#objectives",
-    "title": "Preregistration",
-    "section": "Objectives",
-    "text": "Objectives\nPrimary. To assess the agreement between risk-of-bias judgments assigned to the same primary animal studies by two or more preclinical meta-analysis teams using SYRCLE’s tool or adaptations of it.\nSecondary.\n\nIdentify the SYRCLE items with the lowest agreement and describe the frequency and types of disagreements.\nExamine, in a random subset of shared primary studies, the extent to which different reviews included the same experiments, intervention comparisons and outcomes."
-  },
-  {
-    "objectID": "preregistration.html#full-document",
-    "href": "preregistration.html#full-document",
-    "title": "Preregistration",
-    "section": "Full document",
-    "text": "Full document"
   }
 ]

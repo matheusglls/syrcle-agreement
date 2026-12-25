@@ -12,7 +12,7 @@ When two teams assess the risk of bias of the same animal study with SYRCLE's to
 
 | Stage | Protocol section | Status |
 |---|---|---|
-| 1. Search | 4.1 | Search run on 25 December 2026. Report in preparation |
+| 1. Search | 4.1 | Done on 25 December 2026 |
 | 2. Shared references | 4.2 | Not started |
 | 3. Independence of reviews | 4.3 | Not started |
 | 4. Screening | 4.4 and 4.5 | Not started |
@@ -38,8 +38,9 @@ Files carry the number of their stage. For example, `scripts/01_search.R` create
 ## How to reproduce
 
 1. Download this repository and open `syrcle-agreement.Rproj` in RStudio.
-2. Run the files in `scripts/` in numerical order.
-3. Run `quarto render` in the terminal to rebuild the website.
+2. Install the packages listed at the top of each script and report.
+3. Run the files in `scripts/` in numerical order.
+4. Run `quarto render` in the terminal to rebuild the website.
 
 ## Data availability
 
