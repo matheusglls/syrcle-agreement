@@ -1,0 +1,163 @@
+---
+title: "2. Shared references"
+subtitle: "Which reviews cite the same studies?"
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(dplyr)      # tables
+library(stringr)    # text
+library(readr)      # read csv files
+library(ggplot2)    # figures
+library(ggiraph)    # show values on mouse over
+library(reactable)  # searchable tables
+
+read_text  <- function(file) read_csv(file, col_types = cols(.default = "c"))
+records    <- read_text("data/raw/01_reviews.csv")
+reviews    <- read_text("data/processed/02_unique_reviews.csv")
+counts     <- read_text("data/raw/02_reference_counts.csv") |> mutate(downloaded = as.integer(downloaded))
+references <- read_text("data/processed/02_matched_references.csv")
+frequent   <- read_text("data/processed/02_frequent_references.csv") |> mutate(n_reviews = as.integer(n_reviews))
+decisions  <- read_text("data/manual/02_reference_decisions.csv") |> slice_tail(n = 1, by = ref_key)
+pairs      <- read_text("data/processed/02_pairs.csv") |> mutate(n_shared = as.integer(n_shared))
+
+frequent <- frequent |>
+  left_join(select(decisions, ref_key, decision), by = "ref_key") |>
+  mutate(title = coalesce(str_remove_all(title, "<[^>]+>"), ref_key))
+
+number <- function(x) format(x, big.mark = ",", trim = TRUE)
+paired <- unique(c(pairs$review_a, pairs$review_b))
+
+red  <- "#8c1515"
+grey <- "#b5b9b9"
+theme_set(theme_minimal(base_size = 13) +
+            theme(panel.grid.minor = element_blank(),
+                  plot.title.position = "plot"))
+
+# Turn a plot into an interactive figure
+make_interactive <- function(plot, height) {
+  girafe(ggobj = plot, width_svg = 8, height_svg = height,
+         options = list(opts_hover(css = "opacity:0.7;"),
+                        opts_toolbar(saveaspng = FALSE)))
+}
+```
+
+Two reviews can only have judged the same study if both cite it. We compared the reference lists of all reviews and found **`r number(nrow(pairs))` pairs** with at least one reference in common. A shared reference does not prove that both reviews assessed the study. This is checked later, during screening.
+
+## From records to pairs
+
+```{r}
+#| label: tbl-steps
+#| tbl-cap: "Number of reviews after each step."
+tibble(
+  Step = c("Records found in the search",
+           "Without duplicate records of the same article",
+           "With a reference list in Europe PMC",
+           "With at least one reference in common with another review"),
+  Reviews = c(nrow(records), nrow(reviews), sum(counts$downloaded > 0), length(paired))
+) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+The lists have `r number(n_distinct(references$ref_key))` different references. We recognized the same reference in different reviews by its PMID. When there was none, we used the DOI, or the title and year.
+
+## References cited by many reviews
+
+`r nrow(frequent)` references were cited by 10 or more reviews. Most reviews (`r number(n_distinct(references$review_id[references$ref_key %in% frequent$ref_key]))`) cite at least one of them, so keeping them all would pair most reviews with each other. One reviewer checked each one, and `r sum(frequent$decision == "Exclude")` were excluded because they are not primary animal studies. Copies of the excluded references, published in other journals, were also removed.
+
+```{r}
+#| label: fig-frequent
+#| fig-cap: "The 15 references cited by the most reviews. None of them is a primary animal study."
+top <- slice_head(frequent, n = 15) |>
+  mutate(label = paste0(str_trunc(title, 55), " (", year, ")"),
+         label = reorder(paste(label, ref_key), n_reviews))
+
+plot_frequent <- ggplot(top, aes(n_reviews, label)) +
+  geom_segment(aes(x = 0, xend = n_reviews), colour = grey) +
+  geom_point_interactive(aes(tooltip = paste0(title, "\n", journal, " ", year, "\n", n_reviews, " reviews"),
+                             data_id = ref_key), size = 4, colour = red) +
+  scale_y_discrete(labels = \(x) str_remove(x, " [A-Z]+:.*$")) +
+  scale_x_continuous(labels = number, expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Reviews that cite it", y = NULL, title = "Most cited references") +
+  theme(panel.grid.major.y = element_blank())
+
+make_interactive(plot_frequent, height = 5.3)
+```
+
+All `r nrow(frequent)` references and the decision for each one:
+
+```{r}
+#| label: frequent-table
+frequent |>
+  select(title, journal, year, n_reviews, decision) |>
+  reactable(
+    filterable = TRUE, defaultPageSize = 5,
+    columns = list(
+      title     = colDef(name = "Title", minWidth = 280),
+      journal   = colDef(name = "Journal", minWidth = 120),
+      year      = colDef(name = "Year", width = 75),
+      n_reviews = colDef(name = "Reviews", width = 95),
+      decision  = colDef(name = "Decision", width = 105)
+    )
+  )
+```
+
+## Pairs of reviews
+
+```{r}
+#| label: fig-pairs
+#| fig-cap: !expr 'paste0("Pairs of reviews by number of references in common, after the exclusions. The pair with the most has ", max(pairs$n_shared), ".")'
+by_shared <- pairs |>
+  mutate(group = if_else(n_shared >= 10, "10 or more", as.character(n_shared)),
+         group = factor(group, c(1:9, "10 or more"))) |>
+  count(group)
+
+plot_pairs <- ggplot(by_shared, aes(group, n)) +
+  geom_col_interactive(aes(tooltip = paste(number(n), "pairs"), data_id = group),
+                       fill = red, width = 0.7) +
+  geom_text(aes(label = number(n)), vjust = -0.5, size = 3.8) +
+  scale_y_continuous(labels = number, expand = expansion(mult = c(0, 0.1))) +
+  labs(x = "References in common", y = "Pairs", title = "Most pairs share only one reference") +
+  theme(panel.grid.major.x = element_blank())
+
+make_interactive(plot_pairs, height = 4.5)
+```
+
+## Explore the pairs
+
+The table has the pairs with two or more references in common. Type a topic in the boxes, such as "stroke", to filter it. All pairs are in `data/processed/02_pairs.csv`.
+
+```{r}
+#| label: pairs-table
+titles <- reviews |>
+  transmute(id, title = str_remove_all(str_replace_all(title, c("&lt;" = "<", "&gt;" = ">")), "<[^>]+>"))
+
+pairs |>
+  filter(n_shared >= 2) |>
+  left_join(rename(titles, title_a = title), by = c("review_a" = "id")) |>
+  left_join(rename(titles, title_b = title), by = c("review_b" = "id")) |>
+  select(title_a, title_b, n_shared) |>
+  reactable(
+    filterable = TRUE, defaultPageSize = 5,
+    columns = list(
+      title_a  = colDef(name = "Review A", minWidth = 250),
+      title_b  = colDef(name = "Review B", minWidth = 250),
+      n_shared = colDef(name = "References in common", width = 130)
+    )
+  )
+```
+
+## Limits
+
+- Europe PMC has no reference list for `r sum(counts$downloaded == 0)` reviews. They could not be paired.
+- Its lists leave out some references, mainly from journals that are not in PubMed.
+
+## Files
+
+- Code: `scripts/02a_duplicates.R`, `scripts/02b_references.R`, `scripts/02c_frequent_references.R` and `scripts/02d_pairs.R`
+- App used to check the references: `apps/02_references/app.R`
+- Decisions: `data/manual/02_reference_decisions.csv`
+- Pairs: `data/processed/02_pairs.csv` and `data/processed/02_pair_references.csv`
+
+The meaning of each column is in `documentation/data_dictionary.md`.

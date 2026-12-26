@@ -43,7 +43,7 @@ Find preclinical meta-analyses that used SYRCLE's tool.
 ### 2. Shared references
 Find pairs of reviews that cite the same primary studies.
 
-[Not started]{.status}
+[See the report](reports/02_shared_references.qmd){.status .current}
 :::
 
 ::: {.stage}
