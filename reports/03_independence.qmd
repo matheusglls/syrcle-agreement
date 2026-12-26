@@ -1,0 +1,142 @@
+---
+title: "3. Independence"
+subtitle: "Which pairs come from different teams, at about the same time?"
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(dplyr)      # tables
+library(stringr)    # text
+library(readr)      # read csv files
+library(ggplot2)    # figures
+library(ggiraph)    # show values on mouse over
+library(reactable)  # searchable table
+
+read_text <- function(file) read_csv(file, col_types = cols(.default = "c"))
+reviews <- read_text("data/processed/02_unique_reviews.csv")
+authors <- read_text("data/raw/03_authors.csv")
+pairs   <- read_text("data/processed/03_pairs.csv") |>
+  mutate(n_shared = as.integer(n_shared), days_apart = as.integer(days_apart))
+
+candidates <- filter(pairs, status == "Candidate")
+
+number        <- function(x) format(x, big.mark = ",", trim = TRUE)
+count_reviews <- function(data) n_distinct(c(data$review_a, data$review_b))
+
+red  <- "#8c1515"
+grey <- "#b5b9b9"
+theme_set(theme_minimal(base_size = 13) +
+            theme(panel.grid.minor = element_blank(),
+                  panel.grid.major.x = element_blank(),
+                  plot.title.position = "plot",
+                  legend.position = "top", legend.justification = "left"))
+
+# Turn a plot into an interactive figure
+make_interactive <- function(plot, height) {
+  girafe(ggobj = plot, width_svg = 8, height_svg = height,
+         options = list(opts_hover(css = "opacity:0.7;"),
+                        opts_toolbar(saveaspng = FALSE)))
+}
+```
+
+If two reviews share an author, or if one team could read the other review before doing its own, their judgments may not be independent. We removed these pairs and kept **`r number(nrow(candidates))` candidate pairs**, from `r number(count_reviews(candidates))` reviews. These filters reduce the problem, but they do not prove that the teams worked independently.
+
+## From pairs to candidates
+
+```{r}
+#| label: tbl-steps
+#| tbl-cap: "Pairs and reviews left after each filter."
+different_authors <- filter(pairs, status != "Shared author")
+
+tibble(
+  Step    = c("Pairs with a reference in common", "Without authors in common", "Published up to 12 months apart"),
+  Pairs   = c(nrow(pairs), nrow(different_authors), nrow(candidates)),
+  Reviews = c(count_reviews(pairs), count_reviews(different_authors), count_reviews(candidates))
+) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+## Authors in common
+
+We removed a pair when an author of both reviews had the same ORCID, or the same full name and the same institution. This applied to `r number(sum(pairs$status == "Shared author"))` pairs.
+
+Only `r round(100 * mean(!is.na(authors$orcid)))`% of the authors have an ORCID in Europe PMC, and some names are very common. When only the name was the same, or only the initials, last name and institution, the pair was kept and marked. The `r sum(!is.na(candidates$possible_author))` marked candidate pairs will be checked by hand during screening.
+
+## Time between the two reviews
+
+```{r}
+#| label: fig-time
+#| fig-cap: "Pairs without authors in common, by time between the first publication of the two reviews. Each bar is six months."
+by_time <- different_authors |>
+  mutate(half_year = days_apart %/% 182.625,
+         # 12 months in a leap year have 366 days and belong to the second bar
+         half_year = if_else(status == "Candidate", pmin(half_year, 1), half_year),
+         group = if_else(status == "Candidate", "Kept (up to 12 months)", "Removed")) |>
+  count(half_year, group)
+
+plot_time <- ggplot(by_time, aes(half_year / 2 + 0.25, n, fill = group)) +
+  geom_col_interactive(aes(tooltip = paste0(half_year * 6, " to ", half_year * 6 + 6, " months: ", number(n), " pairs"),
+                           data_id = paste(half_year, group)), width = 0.42) +
+  scale_fill_manual(values = c("Kept (up to 12 months)" = red, "Removed" = grey)) +
+  scale_x_continuous(breaks = 0:12) +
+  scale_y_continuous(labels = number, expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Years between the two reviews", y = "Pairs", fill = NULL,
+       title = "Time between the two reviews of a pair")
+
+make_interactive(plot_time, height = 4.5)
+```
+
+A shorter limit of six months will be used in a sensitivity analysis. It leaves `r number(sum(candidates$within_6_months == "TRUE"))` pairs.
+
+The dates come from Europe PMC and some may be wrong, so they will also be checked during screening.
+
+## Candidate pairs
+
+```{r}
+#| label: fig-shared
+#| fig-cap: "Candidate pairs by number of references in common."
+by_shared <- candidates |>
+  mutate(group = if_else(n_shared >= 10, "10 or more", as.character(n_shared)),
+         group = factor(group, c(1:9, "10 or more"))) |>
+  count(group)
+
+plot_shared <- ggplot(by_shared, aes(group, n)) +
+  geom_col_interactive(aes(tooltip = paste(number(n), "pairs"), data_id = group),
+                       fill = red, width = 0.7) +
+  geom_text(aes(label = number(n)), vjust = -0.5, size = 3.8) +
+  scale_y_continuous(labels = number, expand = expansion(mult = c(0, 0.1))) +
+  labs(x = "References in common", y = "Pairs", title = "References in common in the candidate pairs")
+
+make_interactive(plot_shared, height = 4.5)
+```
+
+All `r number(nrow(candidates))` candidate pairs. Type a topic in the boxes to filter the table.
+
+```{r}
+#| label: candidates-table
+titles <- reviews |>
+  transmute(id, title = str_remove_all(str_replace_all(title, c("&lt;" = "<", "&gt;" = ">")), "<[^>]+>"))
+
+candidates |>
+  left_join(rename(titles, title_a = title), by = c("review_a" = "id")) |>
+  left_join(rename(titles, title_b = title), by = c("review_b" = "id")) |>
+  select(title_a, title_b, n_shared, days_apart) |>
+  reactable(
+    filterable = TRUE, defaultPageSize = 5,
+    columns = list(
+      title_a    = colDef(name = "Review A", minWidth = 230),
+      title_b    = colDef(name = "Review B", minWidth = 230),
+      n_shared   = colDef(name = "References in common", width = 120),
+      days_apart = colDef(name = "Days apart", width = 85)
+    )
+  )
+```
+
+## Files
+
+- Code: `scripts/03a_authors.R` and `scripts/03b_independence.R`
+- Authors: `data/raw/03_authors.csv`
+- Pairs, with the result of each filter: `data/processed/03_pairs.csv`
+
+The meaning of each column is in `documentation/data_dictionary.md`.

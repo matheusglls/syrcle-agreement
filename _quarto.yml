@@ -25,6 +25,8 @@ website:
             href: reports/01_search.qmd
           - text: "2. Shared references"
             href: reports/02_shared_references.qmd
+          - text: "3. Independence"
+            href: reports/03_independence.qmd
       - text: About
         href: about.qmd
   page-footer:

@@ -50,7 +50,7 @@ Find pairs of reviews that cite the same primary studies.
 ### 3. Independence
 Remove pairs with shared authors or published more than 12 months apart.
 
-[Not started]{.status}
+[See the report](reports/03_independence.qmd){.status .current}
 :::
 
 ::: {.stage}
