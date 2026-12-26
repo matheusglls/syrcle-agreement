@@ -37,3 +37,15 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/raw/02_reference_counts.csv` | `review_id` | Identifier of the review |
 | `data/raw/02_reference_counts.csv` | `reported` | Number of references that Europe PMC says it has |
 | `data/raw/02_reference_counts.csv` | `downloaded` | Number of references downloaded |
+| `data/processed/02_matched_references.csv` | `review_id` | Identifier of the review |
+| `data/processed/02_matched_references.csv` | `ref_key` | Identifier given to the reference. The same reference has the same value in all reviews |
+| `data/processed/02_frequent_references.csv` | `ref_key` | Identifier given to the reference |
+| `data/processed/02_frequent_references.csv` | `n_reviews` | Number of reviews that cite it (10 or more) |
+| `data/processed/02_frequent_references.csv` | `title` | Title |
+| `data/processed/02_frequent_references.csv` | `authors` | Authors |
+| `data/processed/02_frequent_references.csv` | `journal` | Abbreviated journal name |
+| `data/processed/02_frequent_references.csv` | `year` | Year of publication |
+| `data/manual/02_reference_decisions.csv` | `ref_key` | Identifier given to the reference |
+| `data/manual/02_reference_decisions.csv` | `decision` | Include (may be a primary animal study), Exclude or Unsure. If a reference appears twice, the last decision counts |
+| `data/manual/02_reference_decisions.csv` | `reviewer` | Initials of the reviewer |
+| `data/manual/02_reference_decisions.csv` | `decided_at` | Date and time of the decision |
