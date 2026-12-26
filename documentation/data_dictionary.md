@@ -21,3 +21,19 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/raw/01_search_log.csv` | `query` | Exact text sent to Europe PMC |
 | `data/raw/01_search_log.csv` | `records` | Number of records found |
 | `data/raw/01_search_log.csv` | `run_at` | Date and time of the search |
+| `data/processed/02_unique_reviews.csv` | all | Same columns as `data/raw/01_reviews.csv`, without the duplicates |
+| `data/processed/02_duplicates.csv` | `id` | Identifier of the record that was removed |
+| `data/processed/02_duplicates.csv` | `kept_id` | Identifier of the record of the same article that was kept |
+| `data/processed/02_duplicates.csv` | `source` | Europe PMC source of the removed record |
+| `data/processed/02_duplicates.csv` | `title` | Title of the article |
+| `data/raw/02_references.csv` | `review_id` | Identifier of the review |
+| `data/raw/02_references.csv` | `source` | Europe PMC source of the reference |
+| `data/raw/02_references.csv` | `ref_id` | Identifier of the reference in that source (for MED, the PMID) |
+| `data/raw/02_references.csv` | `doi` | DOI of the reference, when given |
+| `data/raw/02_references.csv` | `title` | Title of the reference |
+| `data/raw/02_references.csv` | `authors` | Authors of the reference |
+| `data/raw/02_references.csv` | `journal` | Abbreviated journal name |
+| `data/raw/02_references.csv` | `year` | Year of publication |
+| `data/raw/02_reference_counts.csv` | `review_id` | Identifier of the review |
+| `data/raw/02_reference_counts.csv` | `reported` | Number of references that Europe PMC says it has |
+| `data/raw/02_reference_counts.csv` | `downloaded` | Number of references downloaded |
