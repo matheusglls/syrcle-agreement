@@ -55,3 +55,22 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/processed/02_pairs.csv` | `n_shared` | Number of references that both reviews cite, without the excluded ones |
 | `data/processed/02_pair_references.csv` | `pair_id` | Identifier of the pair |
 | `data/processed/02_pair_references.csv` | `ref_key` | Identifier of a reference that both reviews cite |
+| `data/raw/03_authors.csv` | `review_id` | Identifier of the review |
+| `data/raw/03_authors.csv` | `position` | Position in the list of authors |
+| `data/raw/03_authors.csv` | `first_name` | First name, as listed by Europe PMC |
+| `data/raw/03_authors.csv` | `last_name` | Last name |
+| `data/raw/03_authors.csv` | `initials` | Initials |
+| `data/raw/03_authors.csv` | `orcid` | ORCID identifier, when given |
+| `data/raw/03_authors.csv` | `affiliation` | Institutions, as listed by Europe PMC |
+| `data/processed/03_pairs.csv` | `pair_id` | Identifier of the pair |
+| `data/processed/03_pairs.csv` | `review_a` | Identifier of the first review |
+| `data/processed/03_pairs.csv` | `review_b` | Identifier of the second review |
+| `data/processed/03_pairs.csv` | `n_shared` | Number of references that both reviews cite |
+| `data/processed/03_pairs.csv` | `date_a` | Date of first publication of the first review |
+| `data/processed/03_pairs.csv` | `date_b` | Date of first publication of the second review |
+| `data/processed/03_pairs.csv` | `days_apart` | Days between the two dates |
+| `data/processed/03_pairs.csv` | `shared_author` | Authors in common: same ORCID, or same full name and same institution |
+| `data/processed/03_pairs.csv` | `possible_author` | Authors to check by hand: only the full name is the same, or only the initials, last name and institution |
+| `data/processed/03_pairs.csv` | `within_12_months` | TRUE if published up to 12 calendar months apart |
+| `data/processed/03_pairs.csv` | `within_6_months` | TRUE if published up to 6 calendar months apart (sensitivity analysis) |
+| `data/processed/03_pairs.csv` | `status` | Candidate, Shared author, or More than 12 months apart |
