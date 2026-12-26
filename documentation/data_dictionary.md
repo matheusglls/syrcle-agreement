@@ -49,3 +49,9 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/manual/02_reference_decisions.csv` | `decision` | Include (may be a primary animal study), Exclude or Unsure. If a reference appears twice, the last decision counts |
 | `data/manual/02_reference_decisions.csv` | `reviewer` | Initials of the reviewer |
 | `data/manual/02_reference_decisions.csv` | `decided_at` | Date and time of the decision |
+| `data/processed/02_pairs.csv` | `pair_id` | Identifier of the pair |
+| `data/processed/02_pairs.csv` | `review_a` | Identifier of the first review |
+| `data/processed/02_pairs.csv` | `review_b` | Identifier of the second review |
+| `data/processed/02_pairs.csv` | `n_shared` | Number of references that both reviews cite, without the excluded ones |
+| `data/processed/02_pair_references.csv` | `pair_id` | Identifier of the pair |
+| `data/processed/02_pair_references.csv` | `ref_key` | Identifier of a reference that both reviews cite |
