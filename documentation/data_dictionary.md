@@ -74,3 +74,11 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/processed/03_pairs.csv` | `within_12_months` | TRUE if published up to 12 calendar months apart |
 | `data/processed/03_pairs.csv` | `within_6_months` | TRUE if published up to 6 calendar months apart (sensitivity analysis) |
 | `data/processed/03_pairs.csv` | `status` | Candidate, Shared author, or More than 12 months apart |
+| `data/manual/04_review_decisions.csv` | `review_id` | Identifier of the review |
+| `data/manual/04_review_decisions.csv` | `decision` | Include, Exclude or Unsure. If a review appears twice, the last decision counts |
+| `data/manual/04_review_decisions.csv` | `reason` | Reason for exclusion |
+| `data/manual/04_review_decisions.csv` | `rob_location` | Where the judgments for each study are: Table, Figure, Supplement or Repository |
+| `data/manual/04_review_decisions.csv` | `rob_detail` | Which table, figure or file |
+| `data/manual/04_review_decisions.csv` | `note` | Comments of the reviewer |
+| `data/manual/04_review_decisions.csv` | `reviewer` | Initials of the reviewer |
+| `data/manual/04_review_decisions.csv` | `decided_at` | Date and time of the decision |
