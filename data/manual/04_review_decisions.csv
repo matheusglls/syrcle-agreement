@@ -21,3 +21,242 @@ review_id,decision,reason,rob_location,rob_detail,note,reviewer,decided_at
 40533796,Include,,Figure,Figure 2B,,MGL,2026-12-25 19:12:33
 41036147,Include,,Figure,Figure 2B,,MGL,2026-12-25 19:16:02
 33737561,Include,,Table; Supplement,Supplementary Table 2,,MGL,2026-12-25 19:19:05
+34472371,Exclude,Only aggregated results,,,,MGL,2026-12-26 11:11:59
+36690283,Exclude,Only aggregated results,,,,MGL,2026-12-26 11:15:32
+38770273,Include,,Figure,Figure 3,,MGL,2026-12-26 11:17:13
+39706518,Include,,Table; Supplement,Supplementary Table A2,,MGL,2026-12-26 11:21:25
+38691938,Include,,Table; Supplement,Supplementary Table S9,,MGL,2026-12-26 11:25:13
+39453983,Exclude,SYRCLE's tool not used,,,,MGL,2026-12-26 11:29:16
+27816577,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:31:06
+30683159,Exclude,Protocol,,,,MGL,2026-12-26 11:34:37
+40416511,Exclude,Protocol,,,,MGL,2026-12-26 11:34:50
+38782494,Exclude,Protocol,,,,MGL,2026-12-26 11:35:02
+32814560,Exclude,Protocol,,,,MGL,2026-12-26 11:35:14
+37752580,Exclude,Protocol,,,,MGL,2026-12-26 11:35:20
+30755270,Exclude,Protocol,,,,MGL,2026-12-26 11:35:29
+31831057,Exclude,Protocol,,,,MGL,2026-12-26 11:35:39
+35047694,Exclude,Protocol,,,,MGL,2026-12-26 11:35:46
+34849404,Exclude,Protocol,,,,MGL,2026-12-26 11:35:57
+34383800,Exclude,Protocol,,,,MGL,2026-12-26 11:36:13
+35172887,Exclude,Protocol,,,,MGL,2026-12-26 11:36:21
+36812222,Exclude,Protocol,,,,MGL,2026-12-26 11:36:40
+38634067,Exclude,Protocol,,,,MGL,2026-12-26 11:36:53
+40163441,Exclude,Protocol,,,,MGL,2026-12-26 11:37:00
+39844929,Exclude,Protocol,,,,MGL,2026-12-26 11:37:10
+42993726,Exclude,Protocol,,,,MGL,2026-12-26 11:37:16
+35047675,Exclude,Protocol,,,,MGL,2026-12-26 11:37:23
+30518435,Exclude,Protocol,,,,MGL,2026-12-26 11:37:30
+31027130,Exclude,Protocol,,,,MGL,2026-12-26 11:37:38
+31574846,Exclude,Protocol,,,,MGL,2026-12-26 11:37:44
+31579857,Exclude,Protocol,,,,MGL,2026-12-26 11:37:59
+31915054,Exclude,Protocol,,,,MGL,2026-12-26 11:38:10
+31601257,Exclude,Protocol,,,,MGL,2026-12-26 11:38:17
+35047702,Exclude,Protocol,,,,MGL,2026-12-26 11:38:31
+34454359,Exclude,Protocol,,,,MGL,2026-12-26 11:38:39
+33176838,Exclude,Protocol,,,,MGL,2026-12-26 11:38:44
+35047697,Exclude,Protocol,,,,MGL,2026-12-26 11:39:00
+34172098,Exclude,Protocol,,,,MGL,2026-12-26 11:39:09
+33530181,Exclude,Protocol,,,,MGL,2026-12-26 11:39:13
+33663077,Exclude,Protocol,,,,MGL,2026-12-26 11:39:17
+34845660,Exclude,Protocol,,,,MGL,2026-12-26 11:39:21
+34889285,Exclude,Protocol,,,,MGL,2026-12-26 11:39:24
+35047706,Exclude,Protocol,,,,MGL,2026-12-26 11:39:30
+35382886,Exclude,Protocol,,,,MGL,2026-12-26 11:39:33
+35390001,Exclude,Protocol,,,,MGL,2026-12-26 11:39:39
+35690774,Exclude,Protocol,,,,MGL,2026-12-26 11:39:48
+36945012,Exclude,Protocol,,,,MGL,2026-12-26 11:39:51
+39026608,Exclude,Protocol,,,,MGL,2026-12-26 11:39:54
+37968731,Exclude,Protocol,,,,MGL,2026-12-26 11:39:57
+37506126,Exclude,Protocol,,,,MGL,2026-12-26 11:39:59
+38217017,Exclude,Protocol,,,,MGL,2026-12-26 11:40:03
+39149198,Exclude,Protocol,,,,MGL,2026-12-26 11:40:05
+37971806,Exclude,Protocol,,,,MGL,2026-12-26 11:40:09
+41135049,Exclude,Protocol,,,,MGL,2026-12-26 11:40:14
+40254303,Exclude,Protocol,,,,MGL,2026-12-26 11:40:17
+41888968,Exclude,Protocol,,,,MGL,2026-12-26 11:40:22
+41519823,Exclude,Protocol,,,,MGL,2026-12-26 11:40:30
+42656281,Exclude,Protocol,,,,MGL,2026-12-26 11:40:37
+42061849,Exclude,Protocol,,,,MGL,2026-12-26 11:41:26
+43019369,Exclude,Protocol,,,,MGL,2026-12-26 11:41:38
+31307492,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:43:04
+40662617,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:44:58
+34990759,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:46:07
+36080308,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:47:36
+42449409,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:48:53
+42677231,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:50:38
+34905782,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:52:06
+36551970,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:53:35
+41003379,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:55:11
+40859844,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:57:05
+42418850,Exclude,No meta-analysis,,,,MGL,2026-12-26 11:59:08
+42608956,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:00:26
+42450194,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:01:49
+42344840,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:02:41
+42924695,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:03:56
+41158310,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:05:27
+42517600,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:05:45
+41154332,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:07:17
+42793339,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:08:00
+40587472,Include,,Figure,Figure 2B,,MGL,2026-12-26 12:09:14
+41791565,Include,,Figure,Figure 4B (page 5),,MGL,2026-12-26 12:10:33
+42402306,Include,,Figure,Figure 3A,,MGL,2026-12-26 12:13:02
+38259291,Include,,Table; Supplement,Supplementary Table S3,,MGL,2026-12-26 12:15:32
+38293672,Include,,Table,Table 2,,MGL,2026-12-26 12:16:18
+38313314,Include,,Figure,Figure 2,,MGL,2026-12-26 12:17:41
+38855740,Include,,Table,Table 2 (page 7),,MGL,2026-12-26 12:18:47
+39926016,Exclude,Only aggregated results,,,,MGL,2026-12-26 12:19:45
+42792718,Exclude,No meta-analysis,,,,MGL,2026-12-26 12:21:01
+42876646,Exclude,Only aggregated results,,,,MGL,2026-12-26 12:24:48
+43025724,Include,,Figure,Figure 2,,MGL,2026-12-26 12:26:39
+41256264,Include,,Table,Table 4 (page 8),,MGL,2026-12-26 12:27:59
+41532063,Include,,Table,Table 3,,MGL,2026-12-26 12:28:59
+42254029,Exclude,Only aggregated results,,,,MGL,2026-12-26 12:30:33
+37275491,Include,,Table; Supplement,"Table S1 (Data Sheet 1, pp. 11–14)",,MGL,2026-12-26 12:33:03
+38160553,Include,,Table; Supplement,Supplementary Table S18,,MGL,2026-12-26 12:36:06
+38696118,Unsure,,,,,MGL,2026-12-26 12:36:22
+34966011,Include,,Table,Table 2,,MGL,2026-12-26 12:37:32
+35860495,Include,,Table,Table 3,,MGL,2026-12-26 12:38:58
+36969839,Include,,Table,Table 3 (p. 13),,MGL,2026-12-26 12:41:01
+37284318,Include,,Table,Table 2,,MGL,2026-12-26 12:42:45
+38970763,Unsure,,,,,MGL,2026-12-26 12:43:04
+39076515,Include,,Figure,Figure 8 (page 15),,MGL,2026-12-26 12:45:02
+40128791,Include,,Figure,Figure 11 (pages 15–16),,MGL,2026-12-26 12:46:53
+41871760,Include,,Figure,Figure 2,,MGL,2026-12-26 12:54:19
+40404946,Unsure,,,,,MGL,2026-12-26 12:54:48
+40730284,Include,,Figure; Supplement,Supplementary Figure A.1,,MGL,2026-12-26 12:59:40
+41368575,Include,,Table,Table 2,,MGL,2026-12-26 13:00:59
+42447971,Include,,Figure; Supplement,Supplementary Figure S61,,MGL,2026-12-26 13:05:23
+39816902,Include,,Table; Repository,Muganetal_full_data_extraction_090924.xlsx — SYRCLE worksheet (rows 7–84; columns D–M).,,MGL,2026-12-26 13:11:37
+40978832,Exclude,No meta-analysis,,,,MGL,2026-12-26 13:12:24
+40462346,Include,,Figure,Figure 6,,MGL,2026-12-26 13:16:01
+41180961,Include,,Table; Figure,Table 2; Figure 3(a),,MGL,2026-12-26 13:18:12
+40485663,Include,,Table; Supplement,Supplementary Table S1,,MGL,2026-12-26 13:21:37
+41593106,Unsure,,,,,MGL,2026-12-26 13:23:58
+41511677,Unsure,,,,,MGL,2026-12-26 13:24:37
+41999179,Exclude,No meta-analysis,,,,MGL,2026-12-26 13:25:42
+42247338,Include,,Table; Supplement,Table S2,,MGL,2026-12-26 13:31:34
+42882159,Exclude,No meta-analysis,,,,MGL,2026-12-26 13:32:33
+29849531,Exclude,Individual judgments not accessible,,,,MGL,2026-12-26 13:35:37
+30201218,Include,,Repository,"Bonapersona_MaDA_StandardisedDataset_180713.xlsx; sheet 20180618_data; columns AH–AP. Mendeley Data, DOI: 10.17632/6yz5gtmdhm.1.",,MGL,2026-12-26 13:39:37
+31047892,Include,,Repository,MAB_data.csv; MAB_codebook.csv (supporting codebook). Zenodo: 10.5281/zenodo.2540657.,,MGL,2026-12-26 13:42:42
+32218290,Exclude,No meta-analysis,,,,MGL,2026-12-26 13:43:53
+33352877,Exclude,No meta-analysis,,,,MGL,2026-12-26 13:44:56
+34716332,Include,,Table; Supplement,Supplementary Table 3  Copy,,MGL,2026-12-26 13:48:20
+35230664,Unsure,,,,,MGL,2026-12-26 13:48:28
+34938380,Include,,Table,Table 2,,MGL,2026-12-26 13:49:30
+36117612,Include,,Table,Table 2,,MGL,2026-12-26 13:51:12
+35359872,Exclude,Only aggregated results,,,,MGL,2026-12-26 13:54:55
+36056386,Exclude,Only aggregated results,,,,MGL,2026-12-26 13:56:48
+36117057,Exclude,Only aggregated results,,,,MGL,2026-12-26 13:59:27
+36185607,Include,,Figure,Figure 6,,MGL,2026-12-26 14:01:05
+37102269,Include,,Figure,Figure 2,,MGL,2026-12-26 14:02:02
+37575330,Exclude,Only aggregated results,,,,MGL,2026-12-26 14:04:40
+38350991,Exclude,Only aggregated results,,,,MGL,2026-12-26 14:06:46
+39101853,Unsure,,,,,MGL,2026-12-26 14:08:19
+39515103,Include,,Figure,Figure 3,,MGL,2026-12-26 14:10:00
+39696589,Include,,Table,Table 4 ,,MGL,2026-12-26 14:11:28
+40529485,Include,,Table,Table 3,,MGL,2026-12-26 14:13:30
+40613300,Include,,Figure,Figure 2B,,MGL,2026-12-26 14:14:36
+41693926,Include,,Figure; Supplement,Supplementary Figure S3,,MGL,2026-12-26 14:17:28
+41736193,Exclude,Only aggregated results,,,,MGL,2026-12-26 14:20:37
+36330084,Include,,Table,Table 2,,MGL,2026-12-26 14:21:41
+37767095,Include,,Figure,Figure 2,,MGL,2026-12-26 14:22:47
+37335660,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-26 14:24:21
+38331921,Include,,Figure,Figure 2B,,MGL,2026-12-26 14:26:20
+42022551,Include,,Figure; Supplement,Supplementary Figure S2,,MGL,2026-12-26 14:29:31
+42625734,Include,,Figure,Figure 3,,MGL,2026-12-26 14:31:30
+43178237,Include,,Table; Supplement,Supplementary Table 4,,MGL,2026-12-26 14:41:18
+29093996,Include,,Table; Supplement,Supplemental Information 5,,MGL,2026-12-26 14:45:30
+30084022,Unsure,,,,,MGL,2026-12-26 14:45:40
+29617793,Include,,Table; Supplement,Supplementary Table 4,,MGL,2026-12-26 14:48:32
+29643818,Include,,Figure,Figure 4,,MGL,2026-12-26 14:49:38
+35371014,Exclude,Only aggregated results,,,,MGL,2026-12-26 14:51:20
+37324123,Include,,Table,Table 2,,MGL,2026-12-26 14:51:58
+37484938,Include,,Table; Supplement,Supplementary Table 2,,MGL,2026-12-26 14:53:44
+39144705,Include,,Table,Table 2,,MGL,2026-12-26 14:55:45
+38777126,Exclude,Individual judgments not accessible,,,,MGL,2026-12-26 14:57:59
+40341167,Include,,Table; Supplement,Supplementary Table 3,,MGL,2026-12-26 14:59:23
+41549345,Exclude,SYRCLE's tool not used,,,,MGL,2026-12-26 15:00:41
+40726383,Unsure,,,,,MGL,2026-12-26 15:02:52
+41984535,Include,,Figure,Figure 2,,MGL,2026-12-26 15:03:53
+41137866,Unsure,,,,,MGL,2026-12-26 15:03:58
+41174930,Include,,Figure,Figure 2A,,MGL,2026-12-26 15:05:11
+41827403,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:06:02
+41560734,Include,,Figure,Figure 2B,,MGL,2026-12-26 15:06:41
+42724066,Include,,Figure,Figure 2B,,MGL,2026-12-26 15:07:32
+41722744,Include,,Figure,Figure 4 (upper panel),,MGL,2026-12-26 15:08:49
+42050594,Include,,Figure,Figure 4A,,MGL,2026-12-26 15:09:57
+41998337,Include,,Figure; Supplement,Supplementary 2.docx (unnumbered risk-of-bias figure),,MGL,2026-12-26 15:11:39
+42939708,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:13:43
+42067882,Include,,Figure; Supplement,Figure S2 (Supplementary Material 1),,MGL,2026-12-26 15:15:41
+42670425,Include,,Figure,Figure 2A,,MGL,2026-12-26 15:16:13
+42835105,Include,,Table; Supplement,Supplementary Table 4,,MGL,2026-12-26 15:18:45
+42987025,Include,,Table,Table 2,,MGL,2026-12-26 15:19:39
+30738959,Exclude,No meta-analysis,,,,MGL,2026-12-26 15:21:48
+30980937,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:22:52
+35733941,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:24:35
+34685662,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:25:40
+36161176,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:27:46
+35025862,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:31:07
+36116576,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:32:25
+36338577,Include,,Table,Table 2,,MGL,2026-12-26 15:33:45
+37013588,Include,,Table,Table 2 (pages 16–17),,MGL,2026-12-26 15:34:24
+37264272,Unsure,,,,,MGL,2026-12-26 15:34:30
+37709998,Unsure,,,,,MGL,2026-12-26 15:34:40
+38242881,Include,,Repository,Study results/RB_Final_ROBVIS.xlsx (Sheet1),,MGL,2026-12-26 15:36:43
+37804282,Exclude,Only aggregated results,,,,MGL,2026-12-26 15:38:15
+38233594,Unsure,,,,,MGL,2026-12-26 15:38:22
+38280099,Unsure,,,,,MGL,2026-12-26 15:38:26
+40257023,Unsure,,,,,MGL,2026-12-26 15:38:38
+40722027,Include,,Figure,Figure 2,,MGL,2026-12-26 15:39:19
+43170903,Include,,Table,Table 4,,MGL,2026-12-26 15:40:05
+42331197,Include,,Figure,Figure 2A (page 6),,MGL,2026-12-26 15:40:53
+42953252,Include,,Figure,Figure 2 (page 8),,MGL,2026-12-26 15:41:37
+42568705,Include,,Figure,Figure 2B,,MGL,2026-12-26 15:42:09
+43121420,Include,,Table,Table 2,,MGL,2026-12-26 15:42:39
+32679706,Exclude,No meta-analysis,,,,MGL,2026-12-26 15:43:12
+33008471,Include,,Figure; Supplement,Supplementary Figure 1 (Additional file 6),,MGL,2026-12-26 15:44:25
+34480421,Include,,Table; Supplement,Supplementary Table S2,,MGL,2026-12-26 15:46:09
+35071220,Include,,Figure,Figure 3,,MGL,2026-12-26 15:46:41
+36278023,Include,,Figure,Figure 2B,,MGL,2026-12-26 15:47:40
+35906311,Include,,Table,Table 3,,MGL,2026-12-26 15:48:24
+36901781,Include,,Figure,Figure 6,,MGL,2026-12-26 15:49:03
+36793277,Include,,Figure; Supplement,"Supplementary Material 3 (Table_2.docx, page 9)",,MGL,2026-12-26 15:50:18
+37834378,Include,,Figure,Figure 2,,MGL,2026-12-26 15:51:11
+37107216,Include,,Figure,Figure 2B (page 6),,MGL,2026-12-26 15:51:44
+37251340,Include,,Table; Supplement,Supplementary Table S1 (DataSheet1.docx),,MGL,2026-12-26 15:53:32
+38292326,Exclude,SYRCLE's tool not used,,,,MGL,2026-12-26 15:54:50
+38426019,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-26 15:56:35
+38781262,Include,,Table,Table 2 (pages 9–10),,MGL,2026-12-26 15:57:24
+38390125,Include,,Table; Supplement,Supplementary Table 1,,MGL,2026-12-26 15:58:22
+38919908,Exclude,No meta-analysis,,,,MGL,2026-12-26 15:58:57
+40495440,Include,,Repository,Table 7 – Ferramenta RoB da Syrcle para a revisão sistemática 1; Dissertação_VF2020.pdf; pages 60–61.,,MGL,2026-12-26 16:03:12
+40284874,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:06:08
+41713225,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-26 16:07:14
+40414583,Include,,Figure,Figure 2A,,MGL,2026-12-26 16:08:05
+42015754,Exclude,No meta-analysis,,,,MGL,2026-12-26 16:08:40
+41167482,Unsure,,,,,MGL,2026-12-26 16:09:01
+41440841,Exclude,No meta-analysis,,,,MGL,2026-12-26 16:10:13
+41847685,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:11:37
+42166005,Unsure,,,,,MGL,2026-12-26 16:11:44
+42759891,Include,,Figure,Figure 3,,MGL,2026-12-26 16:13:13
+42935968,Include,,Figure,Figure 2B,,MGL,2026-12-26 16:13:59
+32588230,Include,,Figure,Figure 2 (page 7),,MGL,2026-12-26 16:16:02
+32695985,Exclude,No meta-analysis,,,,MGL,2026-12-26 16:16:36
+33903587,Unsure,,,,,MGL,2026-12-26 16:17:30
+34589729,Include,,Table; Supplement,"Supplementary file S2 (mmc2.xlsx), worksheet ""Study characteristics & RoB""",,MGL,2026-12-26 16:19:00
+34955172,Include,,Table; Supplement,Supplementary Table 1,,MGL,2026-12-26 16:21:05
+35371295,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:22:10
+35226690,Exclude,SYRCLE's tool not used,,,,MGL,2026-12-26 16:22:58
+36225604,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:25:11
+35751993,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:26:23
+36646433,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:27:52
+37361217,Include,,Table; Supplement,Supplementary Table 2,,MGL,2026-12-26 16:29:18
+38062029,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:31:31
+38378652,Exclude,Only aggregated results,,,,MGL,2026-12-26 16:32:41
+38381583,Include,,Table,Table 4,,MGL,2026-12-26 16:33:28
+38814410,Unsure,,,,,MGL,2026-12-26 16:33:36
+38819251,Include,,Figure; Supplement,Supplementary Appendix 15,,MGL,2026-12-26 16:35:09
+40036304,Include,,Table; Supplement,Supplementary Table S3,,MGL,2026-12-26 16:36:20
+38904688,Unsure,,,,,MGL,2026-12-26 16:36:27
+40453704,Include,,Table; Supplement,Supplementary Table S2,,MGL,2026-12-26 16:38:18

@@ -6,6 +6,7 @@ subtitle: "Which reviews cite the same studies?"
 ```{r}
 #| label: setup
 #| message: false
+#| warning: false
 library(dplyr)      # tables
 library(stringr)    # text
 library(readr)      # read csv files

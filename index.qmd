@@ -57,7 +57,7 @@ Remove pairs with shared authors or published more than 12 months apart.
 ### 4. Screening
 Check each review, and then each pair, against the eligibility criteria.
 
-[Not started]{.status}
+[In progress. See the report](reports/04_screening.qmd){.status .current}
 :::
 
 ::: {.stage}

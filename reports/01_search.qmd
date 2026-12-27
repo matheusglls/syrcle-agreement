@@ -6,6 +6,7 @@ subtitle: "Which preclinical meta-analyses may have used SYRCLE's tool?"
 ```{r}
 #| label: setup
 #| message: false
+#| warning: false
 library(dplyr)      # tables
 library(stringr)    # text
 library(readr)      # read csv files

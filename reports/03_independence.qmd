@@ -6,6 +6,7 @@ subtitle: "Which pairs come from different teams, at about the same time?"
 ```{r}
 #| label: setup
 #| message: false
+#| warning: false
 library(dplyr)      # tables
 library(stringr)    # text
 library(readr)      # read csv files
