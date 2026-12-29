@@ -23,7 +23,6 @@ Matheus Gallas-Lopes and John P. A. Ioannidis
 | Random housing | [Unclear]{.j .unclear} | [High]{.j .high} |
 | Incomplete outcome data | [Low]{.j .low} | [Low]{.j .low} |
 
-[Invented example of one study judged by two teams. Not study data.]{.note}
 :::
 :::
 
