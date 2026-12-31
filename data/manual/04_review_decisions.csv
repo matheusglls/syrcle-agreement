@@ -900,7 +900,7 @@ review_id,decision,reason,rob_location,rob_detail,note,reviewer,decided_at
 33064235,Unsure,,,,,MGL,2026-12-28 17:20:45
 33081999,Include,,Figure; Supplement,Supplementary Figure S2,,MGL,2026-12-28 17:21:34
 34340889,Exclude,No in vivo animal studies,,,,MGL,2026-12-28 17:22:32
-34642989,Include,,Table; Supplement,"",,MGL,2026-12-28 17:23:50
+34642989,Include,,Table; Supplement,,,MGL,2026-12-28 17:23:50
 34642989,Include,,Table; Supplement,"Appendix S6 (unnumbered table, pp. 2–3).",,MGL,2026-12-28 17:24:24
 33167889,Include,,Figure; Supplement,"Additional file 1, Appendix VI, Supplemental Figure 10.",,MGL,2026-12-28 17:25:30
 33643030,Include,,Figure,Figure 3A,,MGL,2026-12-28 17:25:58
@@ -1521,3 +1521,196 @@ IND607752684,Exclude,Only aggregated results,,,,MGL,2026-12-28 19:44:21
 42355434,Include,,Figure,- Figure 2,,MGL,2026-12-29 22:59:45
 42548999,Include,,Figure; Supplement,Supplementary Figure S3,,MGL,2026-12-29 23:01:33
 42661831,Include,,Figure; Supplement,Supplementary Figure S2,,MGL,2026-12-29 23:02:53
+43020605,Include,,Table; Supplement,Supplementary Table S3,,MGL,2026-12-30 10:40:29
+43140710,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-30 10:42:37
+43123456,Include,,Figure,Figure 3a.,,MGL,2026-12-30 10:43:28
+42288319,Include,,Table; Supplement,Supplementary Table S14 (pages 67–68).,,MGL,2026-12-30 10:44:34
+43132782,Include,,Table; Figure; Supplement,Supplementary Figure S1B; Supplementary Table S7.,,MGL,2026-12-30 10:46:35
+41494731,Exclude,No meta-analysis,,,,MGL,2026-12-30 10:47:25
+42865938,Include,,Figure,Figure 2B,,MGL,2026-12-30 10:48:38
+42728509,Include,,Table; Supplement,Supplementary eTable 2 (ESM Table S2),,MGL,2026-12-30 10:51:55
+42712479,Include,,Figure,Figure 2,,MGL,2026-12-30 10:52:32
+42953065,Include,,Figure,Figure 2A,,MGL,2026-12-30 10:53:35
+43087868,Include,,Figure,Figure 2 (page 18),,MGL,2026-12-30 10:54:22
+41801645,Include,,Figure,Figure 2,,MGL,2026-12-30 10:55:00
+42797976,Include,,Figure,Figure 2 (page 9),,MGL,2026-12-30 10:56:16
+41597366,Exclude,No meta-analysis,,,,MGL,2026-12-30 10:56:56
+42845123,Include,,Table; Supplement,Supplementary Table S6 (Excel worksheet: TableS6),,MGL,2026-12-30 10:58:25
+41939826,Include,,Table; Supplement,Supplementary Table 5 (Supplementary File 5),,MGL,2026-12-30 10:59:44
+42725065,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:00:04
+41635838,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:00:39
+42980939,Exclude,Only aggregated results,,,,MGL,2026-12-30 11:01:24
+42872964,Include,,Figure; Supplement,Supplementary Figure S1B,,MGL,2026-12-30 11:02:16
+42959927,Include,,Table; Supplement,"Supplementary Table S3.1 (Supplementary material 3, pp. 12–13)",,MGL,2026-12-30 11:03:20
+41858273,Include,,Figure,Figure 2,,MGL,2026-12-30 11:04:20
+42906848,Include,,Figure,Figure 3 (left panel),,MGL,2026-12-30 11:05:05
+42781271,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:05:36
+43069893,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:06:05
+42976432,Include,,Table; Supplement,Supplementary Table S2,,MGL,2026-12-30 11:08:04
+42998205,Exclude,SYRCLE's tool not used,,,,MGL,2026-12-30 11:09:06
+41714744,Include,,Table,Table 6,,MGL,2026-12-30 11:09:45
+42930830,Include,,Table,Table 1 (pages 5–6),,MGL,2026-12-30 11:10:24
+41923909,Include,,Figure,Figure 2B,,MGL,2026-12-30 11:10:53
+41850513,Include,,Figure,Appendix A,,MGL,2026-12-30 11:12:25
+42824291,Include,,Figure,Figure 2 (upper panel),,MGL,2026-12-30 11:13:15
+41808862,Include,,Figure; Supplement,Supplementary Figure S1 (page 7),,MGL,2026-12-30 11:15:41
+42690108,Include,,Table,Table 2,,MGL,2026-12-30 11:16:08
+42547759,Include,,Table; Supplement,Supplementary Table S4,,MGL,2026-12-30 11:17:53
+41846889,Include,,Table,Table 2,,MGL,2026-12-30 11:18:26
+42704393,Include,,Table; Supplement,"Supplementary Table 2 – Quality assessment scale for studies (Supplementary file 1, DOCX).",,MGL,2026-12-30 11:20:24
+42732840,Include,,Figure,Figure 2.,,MGL,2026-12-30 11:22:16
+41909351,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:23:07
+42526337,Include,,Figure; Supplement,Supplementary Figure S3.,,MGL,2026-12-30 11:24:56
+43091879,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-30 11:27:02
+41978205,Include,,Table; Supplement,Supplementary Table S2,,MGL,2026-12-30 11:28:48
+42658351,Include,,Table; Supplement,"Supplementary Table 1 (MOESM1_ESM.xlsx, worksheet: SYRCLE_evidence_log)",,MGL,2026-12-30 11:31:38
+42926357,Exclude,No in vivo animal studies,,,,MGL,2026-12-30 11:32:17
+42305811,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:34:34
+42098772,Include,,Table; Supplement,Supplementary Table S4 (Supplementary Material 3),,MGL,2026-12-30 11:36:06
+42353214,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 11:36:58
+42633484,Include,,Figure,Figure 2.,,MGL,2026-12-30 11:37:42
+42910076,Exclude,SYRCLE's tool not used,,,,MGL,2026-12-30 11:38:18
+42183789,Include,,Table,Table 1 — Study characteristics and SYRCLE’s risk of bias assessment in animal studies.,,MGL,2026-12-30 11:39:38
+42534823,Include,,Table; Supplement,Supplementary Table S4,,MGL,2026-12-30 11:41:01
+42198502,Include,,Table; Supplement,- Supplementary Table S1,,MGL,2026-12-30 11:42:25
+42220094,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:43:36
+43225144,Include,,Figure,Figure 4.,,MGL,2026-12-30 11:44:23
+42303002,Exclude,Only aggregated results,,,,MGL,2026-12-30 11:46:06
+42402095,Unsure,,,,,MGL,2026-12-30 11:46:19
+42503524,Include,,Figure,Figure 1B (left panel: study-by-domain risk-of-bias matrix).,,MGL,2026-12-30 11:47:34
+43054403,Include,,Table,Table 2 (pages 13–15).,,MGL,2026-12-30 11:49:59
+42876713,Include,,Table; Supplement,"Supplementary Table S4 (Supplementary Material, pages 23–25).",,MGL,2026-12-30 11:51:47
+42536534,Include,,Figure; Supplement,Figure S1 (Supplemental Digital Content 3).,,MGL,2026-12-30 11:53:14
+42589037,Exclude,No meta-analysis,,,,MGL,2026-12-30 11:55:16
+42638987,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 12:00:57
+43047656,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-30 12:02:33
+42998651,Include,,Table; Figure; Supplement,- Supplementary Table S6 - Supplementary Figure S1,,MGL,2026-12-30 12:04:36
+42994168,Exclude,No meta-analysis,,,,MGL,2026-12-30 12:05:03
+43181805,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 12:07:29
+43031664,Include,,Figure,- Figure 3B,,MGL,2026-12-30 12:08:08
+43063627,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-30 12:09:33
+34341974,Exclude,Only aggregated results,,,,MGL,2026-12-30 12:18:40
+38696118,Exclude,Only aggregated results,,,,MGL,2026-12-30 12:21:19
+38970763,Include,,Figure,Figure 5,,MGL,2026-12-30 12:23:06
+40404946,Include,,Table; Supplement,"Supplementary Table S1 (Additional File 7 – Risk of bias assessment), worksheet ""1) SYRCLE_in vivo"".",,MGL,2026-12-30 12:28:01
+41593106,Include,,Figure; Supplement,Supplementary Figure S2 (Supplementary Data 2),,MGL,2026-12-30 12:30:12
+41511677,Exclude,No meta-analysis,,,,MGL,2026-12-30 12:31:23
+35230664,Include,,Figure,Figure 2 – Risk of bias assessment in individual studies.,,MGL,2026-12-30 12:33:13
+39101853,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 12:37:08
+30084022,Include,,Table; Supplement,"Supplementary File 2 (441_2018_2884_MOESM3_ESM.pdf), page 1.",,MGL,2026-12-30 12:39:10
+40726383,Include,,Table,Table 2,,MGL,2026-12-30 12:40:55
+41137866,Include,,Figure,Figure 2B.,,MGL,2026-12-30 12:41:38
+37264272,Include,,Table,Table 1 – Risk of bias of animal studies assessed by SYRCLE's tool,,MGL,2026-12-30 12:42:14
+37709998,Include,,Figure; Repository,Individualized scores for risk of bias and reporting quality - Updated version.png,,MGL,2026-12-30 12:44:57
+38233594,Exclude,No meta-analysis,,,,MGL,2026-12-30 12:45:37
+38280099,Exclude,No meta-analysis,,,,MGL,2026-12-30 12:46:03
+40257023,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 12:47:52
+41167482,Exclude,No meta-analysis,,,,MGL,2026-12-30 12:49:21
+42166005,Include,,Figure,Figure 2.,,MGL,2026-12-30 12:51:43
+33903587,Include,,Table; Supplement,"Supplementary Table 1 (Appendix 5, page 5)",,MGL,2026-12-30 12:52:48
+38814410,Include,,Figure,Figure 2C,,MGL,2026-12-30 12:54:33
+38904688,Exclude,Only aggregated results,,,,MGL,2026-12-30 12:56:31
+39956860,Exclude,Only aggregated results,,,,MGL,2026-12-30 12:57:51
+41420719,Include,,Table; Figure,- Table 2 – Quality assessment of studies according to SYRCLE - Figure 2 – Article quality assessed with SYRCLE's ROB tool,,MGL,2026-12-30 12:59:46
+42380607,Include,,Figure; Supplement,Supplementary Figure S1,,MGL,2026-12-30 13:03:54
+29400140,Exclude,No meta-analysis,,,,MGL,2026-12-30 13:05:47
+33405011,Include,,Table; Supplement,Supplementary Table 7 – Risk of bias assessment.,,MGL,2026-12-30 13:09:02
+34096825,Exclude,No meta-analysis,,,,MGL,2026-12-30 13:11:49
+35389197,Exclude,No meta-analysis,,,,MGL,2026-12-30 13:12:06
+34482377,Include,,Table,Table 2,,MGL,2026-12-30 13:12:45
+35922729,Include,,Figure; Supplement,Supplementary Figure S20,,MGL,2026-12-30 13:17:00
+35794765,Exclude,No meta-analysis,,,,MGL,2026-12-30 13:17:31
+36572200,Include,,Figure; Supplement,Supplementary Figure S2,,MGL,2026-12-30 13:19:28
+37165495,Exclude,No meta-analysis,,,,MGL,2026-12-30 13:22:29
+37365433,Include,,Figure; Supplement,"Figure S3a (Supplementary file 4, page 1).",,MGL,2026-12-30 13:25:12
+38977646,Include,,Table; Supplement,Supplementary Table 2 — The methodological quality of included studies.,,MGL,2026-12-30 13:27:58
+39422746,Include,,Figure,Figure 8 – The heatmap for risk of bias in 38 included studies.,,MGL,2026-12-30 13:28:53
+40159511,Include,,Table; Supplement,- Supplementary Data 2,,MGL,2026-12-30 13:30:36
+40461595,Include,,Table; Supplement,"Supplementary Data 2 – Sheet1, column Q (""Attrition bias""), file 43856_2025_924_MOESM4_ESM.xlsx.",,MGL,2026-12-30 13:32:37
+42837065,Exclude,No meta-analysis,,,,MGL,2026-12-30 13:34:13
+29396596,Include,,Table,Table 2 (page 4; journal page 234).,,MGL,2026-12-30 13:35:13
+32761434,Include,,Table; Supplement,Supplementary Table 2,,MGL,2026-12-30 13:36:51
+34407875,Include,,Table; Supplement,Supplementary Table S1,,MGL,2026-12-30 13:38:33
+34139977,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:39:53
+35322626,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:40:43
+35387476,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:42:12
+35881903,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:43:27
+37979091,Include,,Table,Table 2 – Quality assessment of included studies.,,MGL,2026-12-30 13:45:39
+38644706,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:46:58
+37592780,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:47:23
+39090371,Include,,Table; Supplement,"Supplementary Data Sheet (41380_2024_2668_MOESM2_ESM.xlsx), worksheet ""Data extraction table"", columns 37–40.",,MGL,2026-12-30 13:50:08
+41396378,Include,,Table; Supplement,Supplementary Table 4,,MGL,2026-12-30 13:52:02
+40742792,Include,,Repository,data/DataExtraction_Raw.xlsx – sheet References Quality.,,MGL,2026-12-30 13:57:20
+42265805,Include,,Figure; Supplement,Supplementary Figure 1,,MGL,2026-12-30 13:58:35
+42090589,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:59:14
+41165142,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 13:59:56
+41656373,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:01:06
+42012648,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:02:56
+42573968,Include,,Table,Table 3,,MGL,2026-12-30 14:04:37
+25929285,Exclude,Only aggregated results,,,,MGL,2026-12-30 14:06:13
+27465755,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:06:46
+28612084,Exclude,Only aggregated results,,,,MGL,2026-12-30 14:07:24
+27733094,Include,,Table; Supplement,Supplementary Table S3,,MGL,2026-12-30 14:09:18
+28949953,Include,,Table; Supplement,Supplementary Table S3 (Table 3 in the supplementary document),,MGL,2026-12-30 14:10:44
+29235025,Exclude,Only aggregated results,,,,MGL,2026-12-30 14:11:17
+31608836,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:12:08
+31605011,Include,,Figure; Supplement,Supplementary Figure S1 (panel b),,MGL,2026-12-30 14:13:44
+30810979,Include,,Table,Table 3,,MGL,2026-12-30 14:15:09
+31960202,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:16:18
+31411119,Exclude,Only aggregated results,,,,MGL,2026-12-30 14:18:12
+32546036,Include,,Table,Table 2 — SYRCLE risk of bias assessment tool for studies included in the systematic review.,,MGL,2026-12-30 14:20:10
+31796777,Exclude,Only aggregated results,,,,MGL,2026-12-30 14:21:21
+31983304,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:22:15
+33860455,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:24:51
+34313927,Include,,Table; Supplement,Supplementary Table S3,,MGL,2026-12-30 14:26:47
+33064235,Include,,Table; Supplement,- Supplementary Table S2,,MGL,2026-12-30 14:28:52
+33423207,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:29:57
+34742923,Include,,Table; Supplement,Supplementary Table S3,,MGL,2026-12-30 14:31:32
+35012994,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:33:13
+33907298,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:36:00
+34282277,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:36:23
+35195590,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:37:51
+35072914,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:39:05
+34961891,Exclude,No in vivo animal studies,,,,MGL,2026-12-30 14:40:54
+36944688,Include,,Figure; Supplement,Supplementary Figure S1.,,MGL,2026-12-30 14:42:39
+35944004,Include,,Figure,Figure 1 (Top Panel: Animal Models Studies).,,MGL,2026-12-30 14:44:28
+35244528,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:45:30
+35804246,Include,,Table,Table 2,,MGL,2026-12-30 14:46:54
+35403512,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:47:33
+36227442,Include,,Table,Table 2   Copiar,,MGL,2026-12-30 14:48:34
+36097686,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:49:10
+37093427,Exclude,No meta-analysis,,,,MGL,2026-12-30 14:49:39
+37150762,Include,,Table; Supplement,Supplementary Table 2,,MGL,2026-12-30 14:51:00
+36057102,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:51:50
+35968702,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:52:29
+36065034,Include,,Figure; Supplement,,,MGL,2026-12-30 14:53:38
+36065034,Include,,Figure; Supplement,Supplementary Figure S2,,MGL,2026-12-30 14:54:22
+37518333,Include,,Table; Supplement,Supplementary Table S1,,MGL,2026-12-30 14:56:35
+36688291,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:57:08
+38375658,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 14:57:54
+38492133,Include,,Figure,Figure 8,,MGL,2026-12-30 14:59:07
+37085712,Include,,Table; Supplement,Supplementary table 1,,MGL,2026-12-30 15:03:33
+37869975,Include,,Figure; Supplement,Supplementary Figure 4,,MGL,2026-12-30 15:04:23
+37711133,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:04:51
+37453980,Include,,Table,Table 2,,MGL,2026-12-30 15:06:05
+39192678,Include,,Figure,Figure 2A,,MGL,2026-12-30 15:06:54
+37606035,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:07:25
+39450928,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:07:51
+38788683,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:08:36
+38814178,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:08:54
+39984128,Include,,Repository,"OSF (https://osf.io/9cnwj/), Study results/RoB.Robvis.xls; Study results/RoB.Score.xls (binary item scores).",,MGL,2026-12-30 15:10:56
+40269342,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:11:41
+38963807,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:12:11
+40904231,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:12:31
+40849753,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:12:54
+39760456,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:13:11
+40403871,Exclude,No meta-analysis,,,,MGL,2026-12-30 15:13:43
+40054039,Include,,Table,Table III (page 7),,MGL,2026-12-30 15:14:24
+41761843,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:14:43
+41150851,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:15:05
+42606086,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:15:27
+40511801,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:15:36
+40839385,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:15:45
+42900000,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:16:08
+42475669,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:16:16
+42402095,Exclude,Individual judgments not accessible,,,,MGL,2026-12-30 15:16:26
