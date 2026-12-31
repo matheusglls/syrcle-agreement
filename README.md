@@ -16,7 +16,7 @@ When two teams assess the risk of bias of the same animal study with SYRCLE's to
 | 2. Shared references | 4.2 | Done on 25 December 2026 |
 | 3. Independence of reviews | 4.3 | Done on 25 December 2026 |
 | 4. Screening | 4.4 and 4.5 | In progress |
-| 5. Data extraction | 5 | Not started |
+| 5. Data extraction | 5 | In progress |
 | 6. Analysis | 6 | Not started |
 
 ## Folders

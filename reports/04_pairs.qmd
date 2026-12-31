@@ -1,0 +1,181 @@
+---
+title: "4b. Screening of pairs"
+subtitle: "Which pairs of reviews judged the same study?"
+---
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(dplyr)      # tables
+library(stringr)    # text
+library(readr)      # read csv files
+library(ggplot2)    # figures
+library(ggiraph)    # show values on mouse over
+library(reactable)  # searchable table
+
+read_text <- function(file) read_csv(file, col_types = cols(.default = "c"))
+
+reviews   <- read_text("data/processed/02_unique_reviews.csv")
+pairs     <- read_text("data/processed/03_pairs.csv") |> filter(status == "Candidate")
+decisions <- read_text("data/manual/04_review_decisions.csv") |>
+  slice_tail(n = 1, by = review_id)          # the last decision counts
+
+included <- decisions$review_id[decisions$decision == "Include"]
+excluded <- decisions$review_id[decisions$decision == "Exclude"]
+
+number  <- function(x) format(x, big.mark = ",", trim = TRUE)
+percent <- function(x) paste0(round(100 * x), "%")
+
+red  <- "#8c1515"
+theme_set(theme_minimal(base_size = 13) +
+            theme(panel.grid.minor = element_blank(),
+                  panel.grid.major.y = element_blank(),
+                  plot.title.position = "plot"))
+
+# Bar chart with one bar per category, from the most to the least frequent
+bars <- function(data, title, unit = "Pairs") {
+  plot <- ggplot(data, aes(n, reorder(label, n))) +
+    geom_col_interactive(aes(tooltip = paste0(label, ": ", n), data_id = label), fill = red, width = 0.65) +
+    geom_text(aes(label = n), hjust = -0.3) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(x = unit, y = NULL, title = title)
+  girafe(ggobj = plot, width_svg = 8, height_svg = 1.4 + 0.42 * nrow(data),
+         options = list(opts_hover(css = "opacity:0.7;"), opts_toolbar(saveaspng = FALSE)))
+}
+```
+
+```{r}
+#| label: pairs-data
+# Pairs in which both reviews were included, with the last decision of each one.
+# The files of the apps exist only after the first decision.
+read_or <- function(file, columns) {
+  if (file.exists(file)) return(read_text(file))
+  as_tibble(sapply(columns, \(x) character(), simplify = FALSE))
+}
+topics <- read_or("data/manual/04_topic_decisions.csv", c("pair_id", "decision", "decided_at")) |>
+  slice_tail(n = 1, by = pair_id) |>
+  select(pair_id, topic = decision)
+pair_decisions <- read_or("data/manual/05_pair_decisions.csv", c("pair_id", "decision", "reason", "decided_at")) |>
+  slice_tail(n = 1, by = pair_id) |>
+  select(pair_id, decision, reason)
+
+pair_groups <- c("Included", "Excluded", "Unsure", "To check in the articles", "To check by title")
+pair_screening <- read_text("data/processed/04_pairs.csv") |>
+  left_join(topics, by = "pair_id") |>
+  left_join(pair_decisions, by = "pair_id") |>
+  mutate(
+    reason = case_when(decision == "Exclude"                                   ~ reason,
+                       review_a %in% excluded | review_b %in% excluded         ~ "One of the reviews was excluded",
+                       n_primary == "0" & topic == "Different topics"          ~ "Different topics, by title"),
+    group  = case_when(!is.na(reason)                                          ~ "Excluded",
+                       decision == "Include"                                   ~ "Included",
+                       decision == "Unsure"                                    ~ "Unsure",
+                       n_primary == "0" & coalesce(topic, "") != "Possible"    ~ "To check by title",
+                       TRUE                                                    ~ "To check in the articles"),
+    group  = factor(group, pair_groups))
+
+pairs_left <- sum(!pair_screening$group %in% c("Included", "Excluded"))
+last_date  <- c(read_or("data/manual/04_topic_decisions.csv", "decided_at")$decided_at,
+                read_or("data/manual/05_pair_decisions.csv", "decided_at")$decided_at)
+last_date  <- if (length(last_date) == 0) "none yet" else str_sub(max(last_date), 1, 10)
+```
+
+`r if (pairs_left > 0) paste0("**This part is in progress.** ", number(pairs_left), " of ", number(nrow(pair_screening)), " pairs still need a decision, so the numbers below will change.") else "All pairs were checked."` Last decision: `r last_date`.
+
+This is the second part of the screening. The first part is the [screening of reviews](04_screening.qmd).
+
+## From reviews to pairs
+
+```{r}
+#| label: tbl-pairs
+#| tbl-cap: "Situation of the candidate pairs."
+pairs |>
+  mutate(Situation = case_when(review_a %in% excluded | review_b %in% excluded ~ "At least one review was excluded",
+                               review_a %in% included & review_b %in% included ~ "Both reviews were included",
+                               TRUE                                            ~ "Waiting for a decision"),
+         Situation = factor(Situation, c("Both reviews were included", "Waiting for a decision",
+                                         "At least one review was excluded"))) |>
+  count(Situation, name = "Pairs", .drop = FALSE) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+When both reviews of a pair are included, the pair is checked in this part. The question is: did both reviews judge the same study?
+
+Pairs that share no reference that looks like a primary animal study are first checked by title. The other pairs, and the ones that could include the same study, are checked in the articles. The dates and the authors are checked again.
+
+## Progress
+
+```{r}
+#| label: tbl-pair-progress
+#| tbl-cap: "Situation of the pairs in which both reviews were included."
+count(pair_screening, group, .drop = FALSE) |>
+  transmute(Situation = group, Pairs = n, Percent = percent(n / sum(n))) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: fig-pair-reasons
+#| fig-cap: "Reasons for excluding a pair. Each pair has one reason."
+#| eval: !expr any(pair_screening$group == "Excluded")
+pair_screening |>
+  filter(group == "Excluded") |>
+  count(label = reason) |>
+  bars("Reasons for exclusion")
+```
+
+## Studies in common
+
+The judgments are recorded while the pairs are checked. The agreement is not shown here. It will be measured only after all judgments are recorded.
+
+```{r}
+#| label: tbl-studies
+#| tbl-cap: "What was recorded for the included pairs."
+judged <- read_or("data/manual/05_judgments.csv", c("review_id", "study_key", "status")) |>
+  filter(status == "Assessed") |>
+  distinct(review_id, study_key)
+
+# Studies that were judged by both reviews of an included pair
+common <- pair_screening |>
+  filter(group == "Included") |>
+  select(pair_id, review_a, review_b) |>
+  inner_join(judged, by = c("review_a" = "review_id"), relationship = "many-to-many") |>
+  inner_join(judged, by = c("review_b" = "review_id", "study_key"))
+
+tibble(Recorded = c("Included pairs", "Reviews in these pairs", "Different primary studies in common",
+                    "Comparisons (one study in one pair)"),
+       Number   = c(sum(pair_screening$group == "Included"), n_distinct(c(common$review_a, common$review_b)),
+                    n_distinct(common$study_key), nrow(common))) |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+## Explore the pairs
+
+```{r}
+#| label: pairs-table
+#| eval: !expr any(!is.na(pair_screening$decision) | pair_screening$group == "Excluded")
+title_of <- function(id) reviews$title[match(id, reviews$id)] |>
+  str_replace_all(c("&lt;" = "<", "&gt;" = ">")) |> str_remove_all("<[^>]+>")
+
+pair_screening |>
+  filter(group %in% c("Included", "Excluded", "Unsure")) |>
+  transmute(a = title_of(review_a), b = title_of(review_b), group = as.character(group), reason) |>
+  reactable(
+    filterable = TRUE, defaultPageSize = 10,
+    columns = list(
+      a      = colDef(name = "Review A", minWidth = 220),
+      b      = colDef(name = "Review B", minWidth = 220),
+      group  = colDef(name = "Decision", width = 110),
+      reason = colDef(name = "Reason", minWidth = 140)
+    )
+  )
+```
+
+## Files
+
+- Preparation of the pairs: `scripts/04_prepare_pairs.R`
+- Apps used in this part: `apps/04_topics/app.R` and `apps/05_pairs/app.R`
+- Decisions: `data/manual/04_topic_decisions.csv` and `data/manual/05_pair_decisions.csv`
+- Judgments: `data/manual/05_judgments.csv`
+
+The meaning of each column is in `documentation/data_dictionary.md`.

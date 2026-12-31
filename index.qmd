@@ -56,14 +56,15 @@ Remove pairs with shared authors or published more than 12 months apart.
 ### 4. Screening
 Check each review, and then each pair, against the eligibility criteria.
 
-[In progress. See the report](reports/04_screening.qmd){.status .current}
+[4a. Reviews: see the report](reports/04_screening.qmd){.status .current}\
+[4b. Pairs: in progress](reports/04_pairs.qmd){.status .current}
 :::
 
 ::: {.stage}
 ### 5. Data extraction
 Collect the judgments that each review gave to the shared studies.
 
-[In progress, together with the screening](reports/04_screening.qmd){.status .current}
+[In progress, together with the pairs](reports/04_pairs.qmd){.status .current}
 :::
 
 ::: {.stage}

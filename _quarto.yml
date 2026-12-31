@@ -27,8 +27,10 @@ website:
             href: reports/02_shared_references.qmd
           - text: "3. Independence"
             href: reports/03_independence.qmd
-          - text: "4. Screening"
+          - text: "4a. Screening of reviews"
             href: reports/04_screening.qmd
+          - text: "4b. Screening of pairs"
+            href: reports/04_pairs.qmd
       - text: About
         href: about.qmd
   page-footer:
