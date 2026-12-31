@@ -63,7 +63,7 @@ Check each review, and then each pair, against the eligibility criteria.
 ### 5. Data extraction
 Collect the judgments that each review gave to the shared studies.
 
-[Not started]{.status}
+[In progress, together with the screening](reports/04_screening.qmd){.status .current}
 :::
 
 ::: {.stage}
