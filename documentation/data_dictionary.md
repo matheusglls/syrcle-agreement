@@ -82,3 +82,55 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/manual/04_review_decisions.csv` | `note` | Comments of the reviewer |
 | `data/manual/04_review_decisions.csv` | `reviewer` | Initials of the reviewer |
 | `data/manual/04_review_decisions.csv` | `decided_at` | Date and time of the decision |
+| `data/processed/04_shared_references.csv` | `ref_key` | Identifier of a reference that both reviews of a pair cite |
+| `data/processed/04_shared_references.csv` | `label` | First author and year |
+| `data/processed/04_shared_references.csv` | `title` | Title |
+| `data/processed/04_shared_references.csv` | `year` | Year of publication |
+| `data/processed/04_shared_references.csv` | `pub_types` | Types of publication in PubMed |
+| `data/processed/04_shared_references.csv` | `may_be_primary` | TRUE if it may be a primary animal study: not a review or guideline, and not a study only in humans |
+| `data/processed/04_pairs.csv` | `pair_id` | Identifier of the pair. Only pairs with both reviews included |
+| `data/processed/04_pairs.csv` | `review_a` | Identifier of the first review |
+| `data/processed/04_pairs.csv` | `review_b` | Identifier of the second review |
+| `data/processed/04_pairs.csv` | `n_shared` | Number of references that both reviews cite |
+| `data/processed/04_pairs.csv` | `date_a` | Date of first publication of the first review |
+| `data/processed/04_pairs.csv` | `date_b` | Date of first publication of the second review |
+| `data/processed/04_pairs.csv` | `days_apart` | Days between the two dates |
+| `data/processed/04_pairs.csv` | `names_to_check` | Authors with the same last name and first initial in both reviews |
+| `data/processed/04_pairs.csv` | `n_primary` | Number of references in common that may be primary animal studies |
+| `data/manual/04_topic_decisions.csv` | `pair_id` | Identifier of the pair |
+| `data/manual/04_topic_decisions.csv` | `decision` | Possible (the reviews could include the same study), Different topics, or To check (decision undone). If a pair appears twice, the last decision counts |
+| `data/manual/04_topic_decisions.csv` | `reviewer` | Initials of the reviewer |
+| `data/manual/04_topic_decisions.csv` | `decided_at` | Date and time of the decision |
+| `data/manual/05_pair_decisions.csv` | `pair_id` | Identifier of the pair |
+| `data/manual/05_pair_decisions.csv` | `decision` | Include, Exclude or Unsure. If a pair appears twice, the last decision counts |
+| `data/manual/05_pair_decisions.csv` | `reason` | Reason for exclusion |
+| `data/manual/05_pair_decisions.csv` | `note` | Comments of the reviewer |
+| `data/manual/05_pair_decisions.csv` | `reviewer` | Initials of the reviewer |
+| `data/manual/05_pair_decisions.csv` | `decided_at` | Date and time of the decision |
+| `data/manual/05_judgments.csv` | `review_id` | Identifier of the review |
+| `data/manual/05_judgments.csv` | `study_key` | Identifier of the primary study: PMID (MED:) or DOI (DOI:) when there is one |
+| `data/manual/05_judgments.csv` | `study_label` | First author and year |
+| `data/manual/05_judgments.csv` | `assessment` | Number of the assessment, when a review judged the same study more than once |
+| `data/manual/05_judgments.csv` | `assessment_name` | Experiment or outcome of the assessment |
+| `data/manual/05_judgments.csv` | `status` | Assessed, Not assessed (the review did not judge this study) or Not sure (it may not be the same study). The items only count when the status is Assessed |
+| `data/manual/05_judgments.csv` | `item_1` | Sequence generation: Low, Unclear, High, Not reported, or a new category of the review. The same values are used in the next items |
+| `data/manual/05_judgments.csv` | `item_2` | Baseline characteristics |
+| `data/manual/05_judgments.csv` | `item_3` | Allocation concealment |
+| `data/manual/05_judgments.csv` | `item_4` | Random housing |
+| `data/manual/05_judgments.csv` | `item_5` | Blinding of caregivers |
+| `data/manual/05_judgments.csv` | `item_6` | Random outcome assessment |
+| `data/manual/05_judgments.csv` | `item_7` | Blinding of outcome assessors |
+| `data/manual/05_judgments.csv` | `item_8` | Incomplete outcome data |
+| `data/manual/05_judgments.csv` | `item_9` | Selective outcome reporting |
+| `data/manual/05_judgments.csv` | `item_10` | Other sources of bias |
+| `data/manual/05_judgments.csv` | `reviewer` | Initials of the reviewer |
+| `data/manual/05_judgments.csv` | `updated_at` | Date and time of the last change |
+| `data/manual/05_review_details.csv` | `review_id` | Identifier of the review |
+| `data/manual/05_review_details.csv` | `level` | What was judged: Study, Experiment, Outcome or Not clear |
+| `data/manual/05_review_details.csv` | `legend` | Original legend of the judgments, such as Yes = Low |
+| `data/manual/05_review_details.csv` | `new_categories` | Categories used by the review that are not low, unclear or high |
+| `data/manual/05_review_details.csv` | `reviewer` | Initials of the reviewer |
+| `data/manual/05_review_details.csv` | `updated_at` | Date and time of the last change |
+| `data/manual/05_added_studies.csv` | `pair_id` | Identifier of the pair |
+| `data/manual/05_added_studies.csv` | `study_key` | Identifier of a study in common that was added by hand |
+| `data/manual/05_added_studies.csv` | `label` | First author and year |
