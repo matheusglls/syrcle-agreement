@@ -103,6 +103,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<link href="../site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="../site_libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="../site_libs/girafe-binding-0.9.9/girafe.js"></script>
+<link href="../site_libs/liberation-sans-0.6.1/css/liberation-sans.css" rel="stylesheet">
+<link href="../site_libs/liberation-serif-0.6.1/css/liberation-serif.css" rel="stylesheet">
+<link href="../site_libs/liberation-mono-0.6.1/css/liberation-mono.css" rel="stylesheet">
+<script src="../site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="../site_libs/react-18.2.0/react.min.js"></script>
+<script src="../site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="../site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<link href="../site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="../site_libs/reactable-binding-0.4.5/reactable.js"></script>
 
 
 </head>
@@ -290,7 +303,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>last_date  <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">length</span>(last_date) <span class="sc">==</span> <span class="dv">0</span>) <span class="st">"none yet"</span> <span class="cf">else</span> <span class="fu">str_sub</span>(<span class="fu">max</span>(last_date), <span class="dv">1</span>, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><strong>This part is in progress.</strong> 1,684 of 1,684 pairs still need a decision, so the numbers below will change. Last decision: none yet.</p>
+<p><strong>This part is in progress.</strong> 1,683 of 1,684 pairs still need a decision, so the numbers below will change. Last decision: 2026-12-30.</p>
 <p>This is the second part of the screening. The first part is the <a href="../reports/04_screening.html">screening of reviews</a>.</p>
 <section id="from-reviews-to-pairs" class="level2">
 <h2 class="anchored" data-anchor-id="from-reviews-to-pairs">From reviews to pairs</h2>
@@ -375,7 +388,7 @@ Table&nbsp;2: Situation of the pairs in which both reviews were included.
 </tr>
 <tr class="even">
 <td style="text-align: left;">Excluded</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">0%</td>
 </tr>
 <tr class="odd">
@@ -390,7 +403,7 @@ Table&nbsp;2: Situation of the pairs in which both reviews were included.
 </tr>
 <tr class="odd">
 <td style="text-align: left;">To check by title</td>
-<td style="text-align: right;">1,169</td>
+<td style="text-align: right;">1,168</td>
 <td style="text-align: left;">69%</td>
 </tr>
 </tbody>
@@ -408,6 +421,17 @@ Table&nbsp;2: Situation of the pairs in which both reviews were included.
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">label =</span> reason) <span class="sc">|&gt;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bars</span>(<span class="st">"Reasons for exclusion"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div id="fig-pair-reasons" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pair-reasons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="girafe html-widget html-fill-item" id="htmlwidget-584b854333f8ee7aac4d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-584b854333f8ee7aac4d">{"x":{"html":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='ggiraph-svg' role='graphics-document' id='svg_67fb5b428afd1406' viewBox='0 0 576 131.04'>\n <defs id='svg_67fb5b428afd1406_defs'>\n  <clipPath id='svg_67fb5b428afd1406_c1'>\n   <rect x='0' y='0' width='576' height='131.04'/>\n  <\/clipPath>\n  <clipPath id='svg_67fb5b428afd1406_c2'>\n   <rect x='117.27' y='26.93' width='452.26' height='67.62'/>\n  <\/clipPath>\n <\/defs>\n <g id='svg_67fb5b428afd1406_rootg' class='ggiraph-svg-rootg'>\n  <g clip-path='url(#svg_67fb5b428afd1406_c1)'>\n   <rect x='0' y='0' width='576' height='131.04' fill='#FFFFFF' fill-opacity='1' stroke='#FFFFFF' stroke-opacity='1' stroke-width='0.75' stroke-linejoin='round' stroke-linecap='round' class='ggiraph-svg-bg'/>\n   <rect x='0' y='0' width='576' height='131.04' fill='#FFFFFF' fill-opacity='1' stroke='none'/>\n  <\/g>\n  <g clip-path='url(#svg_67fb5b428afd1406_c2)'>\n   <polyline points='117.27,94.55 117.27,26.93' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.26' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='220.05,94.55 220.05,26.93' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.26' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='322.84,94.55 322.84,26.93' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.26' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='425.62,94.55 425.62,26.93' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.26' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='528.41,94.55 528.41,26.93' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.26' stroke-linejoin='round' stroke-linecap='butt'/>\n   <rect id='svg_67fb5b428afd1406_e1' x='117.27' y='42.42' width='411.14' height='36.63' fill='#8C1515' fill-opacity='1' stroke='none' title='Different topics, by title: 1' data-id='Different topics, by title'/>\n   <text x='530.58' y='65.21' font-size='9.75pt' font-family='Liberation Sans'>1<\/text>\n  <\/g>\n  <g clip-path='url(#svg_67fb5b428afd1406_c1)'>\n   <text x='6.48' y='64.31' font-size='7.8pt' font-family='Liberation Sans' fill='#4D4D4D' fill-opacity='1'>Different topics, by title<\/text>\n   <text x='107.15' y='107.52' font-size='7.8pt' font-family='Liberation Sans' fill='#4D4D4D' fill-opacity='1'>0.00<\/text>\n   <text x='209.94' y='107.52' font-size='7.8pt' font-family='Liberation Sans' fill='#4D4D4D' fill-opacity='1'>0.25<\/text>\n   <text x='312.72' y='107.52' font-size='7.8pt' font-family='Liberation Sans' fill='#4D4D4D' fill-opacity='1'>0.50<\/text>\n   <text x='415.51' y='107.52' font-size='7.8pt' font-family='Liberation Sans' fill='#4D4D4D' fill-opacity='1'>0.75<\/text>\n   <text x='518.29' y='107.52' font-size='7.8pt' font-family='Liberation Sans' fill='#4D4D4D' fill-opacity='1'>1.00<\/text>\n   <text x='328.58' y='121.86' font-size='9.75pt' font-family='Liberation Sans'>Pairs<\/text>\n   <text x='6.48' y='17.21' font-size='11.7pt' font-family='Liberation Sans'>Reasons for exclusion<\/text>\n  <\/g>\n <\/g>\n<\/svg>","js":null,"uid":"svg_67fb5b428afd1406","ratio":4.395604395604396,"settings":{"tooltip":{"css":".tooltip_SVGID_ { padding:5px;background:black;color:white;border-radius:2px;text-align:left; ; position:absolute;pointer-events:none;z-index:9999;}","placement":"doc","opacity":0.9,"offx":10,"offy":10,"use_cursor_pos":true,"use_fill":false,"use_stroke":false,"delay_over":200,"delay_out":500},"hover":{"css":".hover_data_SVGID_ { opacity:0.7; }","reactive":true,"nearest_distance":null,"linked":false},"hover_inv":{"css":""},"hover_key":{"css":".hover_key_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_key_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_key_SVGID_ { fill:orange;stroke:black; }\nline.hover_key_SVGID_, polyline.hover_key_SVGID_ { fill:none;stroke:orange; }\nrect.hover_key_SVGID_, polygon.hover_key_SVGID_, path.hover_key_SVGID_ { fill:orange;stroke:none; }\nimage.hover_key_SVGID_ { stroke:orange; }","reactive":true},"hover_theme":{"css":".hover_theme_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_theme_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_theme_SVGID_ { fill:orange;stroke:black; }\nline.hover_theme_SVGID_, polyline.hover_theme_SVGID_ { fill:none;stroke:orange; }\nrect.hover_theme_SVGID_, polygon.hover_theme_SVGID_, path.hover_theme_SVGID_ { fill:orange;stroke:none; }\nimage.hover_theme_SVGID_ { stroke:orange; }","reactive":true},"select":{"css":".select_data_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_data_SVGID_ { stroke:none;fill:red; }\ncircle.select_data_SVGID_ { fill:red;stroke:black; }\nline.select_data_SVGID_, polyline.select_data_SVGID_ { fill:none;stroke:red; }\nrect.select_data_SVGID_, polygon.select_data_SVGID_, path.select_data_SVGID_ { fill:red;stroke:none; }\nimage.select_data_SVGID_ { stroke:red; }","type":"multiple","only_shiny":true,"selected":[],"linked":false},"select_inv":{"css":""},"select_key":{"css":".select_key_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_key_SVGID_ { stroke:none;fill:red; }\ncircle.select_key_SVGID_ { fill:red;stroke:black; }\nline.select_key_SVGID_, polyline.select_key_SVGID_ { fill:none;stroke:red; }\nrect.select_key_SVGID_, polygon.select_key_SVGID_, path.select_key_SVGID_ { fill:red;stroke:none; }\nimage.select_key_SVGID_ { stroke:red; }","type":"single","only_shiny":true,"selected":[]},"select_theme":{"css":".select_theme_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_theme_SVGID_ { stroke:none;fill:red; }\ncircle.select_theme_SVGID_ { fill:red;stroke:black; }\nline.select_theme_SVGID_, polyline.select_theme_SVGID_ { fill:none;stroke:red; }\nrect.select_theme_SVGID_, polygon.select_theme_SVGID_, path.select_theme_SVGID_ { fill:red;stroke:none; }\nimage.select_theme_SVGID_ { stroke:red; }","type":"single","only_shiny":true,"selected":[]},"zoom":{"min":1,"max":1,"duration":300,"default_on":false},"toolbar":{"position":"topright","pngname":"diagram","pngscale":2,"tooltips":null,"fixed":false,"hidden":"saveaspng","delay_over":200,"delay_out":500,"bg_color":null,"icon_color":null,"icon_active_color":null,"icon_hover_color":null},"sizing":{"rescale":true,"width":1}}},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pair-reasons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Reasons for excluding a pair. Each pair has one reason.
+</figcaption>
+</figure>
+</div>
 </div>
 </section>
 <section id="studies-in-common" class="level2">
@@ -493,6 +517,10 @@ Table&nbsp;3: What was recorded for the included pairs.
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-0cd4ae1d1c880100454a" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-0cd4ae1d1c880100454a">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"a":["Synergistic effects of biomaterials and extracellular vesicles in treating myocardial infarction: A systematic review of preclinical studies."],"b":["Protective role of exosomes in renal ischemia-reperfusion injury: a systematic review and meta-analysis."],"group":["Excluded"],"reason":["Different topics, by title"]},"columns":[{"id":"a","name":"Review A","type":"character","minWidth":220},{"id":"b","name":"Review B","type":"character","minWidth":220},{"id":"group","name":"Decision","type":"character","width":110},{"id":"reason","name":"Reason","type":"character","minWidth":140}],"filterable":true,"defaultPageSize":10,"dataKey":"dd8e91f35701b16aaa347395f80608bc"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
 </div>
 </section>
 <section id="files" class="level2">
