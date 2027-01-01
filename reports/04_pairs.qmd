@@ -60,19 +60,19 @@ pair_decisions <- read_or("data/manual/05_pair_decisions.csv", c("pair_id", "dec
   slice_tail(n = 1, by = pair_id) |>
   select(pair_id, decision, reason)
 
-pair_groups <- c("Included", "Excluded", "Unsure", "To check in the articles", "To check by title")
+pair_groups <- c("Included", "Excluded", "Unsure", "Waiting for the judgments", "Waiting for the first check")
 pair_screening <- read_text("data/processed/04_pairs.csv") |>
   left_join(topics, by = "pair_id") |>
   left_join(pair_decisions, by = "pair_id") |>
   mutate(
     reason = case_when(decision == "Exclude"                                   ~ reason,
                        review_a %in% excluded | review_b %in% excluded         ~ "One of the reviews was excluded",
-                       n_primary == "0" & topic == "Different topics"          ~ "Different topics, by title"),
+                       n_primary == "0" & topic == "No study in common"        ~ "No study in common"),
     group  = case_when(!is.na(reason)                                          ~ "Excluded",
                        decision == "Include"                                   ~ "Included",
                        decision == "Unsure"                                    ~ "Unsure",
-                       n_primary == "0" & coalesce(topic, "") != "Possible"    ~ "To check by title",
-                       TRUE                                                    ~ "To check in the articles"),
+                       n_primary == "0" & coalesce(topic, "") != "Possible"    ~ "Waiting for the first check",
+                       TRUE                                                    ~ "Waiting for the judgments"),
     group  = factor(group, pair_groups))
 
 pairs_left <- sum(!pair_screening$group %in% c("Included", "Excluded"))
@@ -102,7 +102,7 @@ pairs |>
 
 When both reviews of a pair are included, the pair is checked in this part. The question is: did both reviews judge the same study?
 
-Pairs that share no reference that looks like a primary animal study are first checked by title. The other pairs, and the ones that could include the same study, are checked in the articles. The dates and the authors are checked again.
+Pairs that share no reference that looks like a primary animal study go through a first check: the two articles are compared, and the pair leaves if there is no study in common. In the other pairs, and in the ones that passed the first check, the judgments of each study in common are recorded. The dates and the authors are checked again.
 
 ## Progress
 

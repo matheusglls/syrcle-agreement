@@ -185,8 +185,8 @@ server <- function(input, output, session) {
   changed <- reactiveVal(0)
   again   <- function(x) x(isolate(x()) + 1)
 
-  # Pairs to work on: with a possible study in common, or "Possible" in the check
-  # by title. The pairs of an excluded review leave.
+  # Pairs to work on: with a possible study in common, or "Possible" in the first
+  # check. The pairs of an excluded review leave.
   queue <- reactive({
     all_pairs |>
       filter(n_primary > 0 | pair_id %in% topics$pair_id[topics$decision == "Possible"],
@@ -378,7 +378,7 @@ server <- function(input, output, session) {
     waiting <- sum(all_pairs$n_primary == 0 & !all_pairs$pair_id %in% topics$pair_id[topics$decision != "To check"] &
                      !all_pairs$review_a %in% excluded() & !all_pairs$review_b %in% excluded())
     tagList(p(class = "mb-1", strong(n("To check")), " pairs left. ", n("Include"), " included, ", n("Exclude"), " excluded, ",
-              n("Unsure"), " unsure.", if (waiting > 0) paste0(" ", waiting, " pairs still wait for the check by title.")),
+              n("Unsure"), " unsure.", if (waiting > 0) paste0(" ", waiting, " pairs still wait for the first check.")),
             div(class = "progress mb-3", style = "height: 8px;",
                 div(class = "progress-bar", style = paste0("width:", 100 * (1 - n("To check") / max(1, nrow(queue()))), "%"))))
   })

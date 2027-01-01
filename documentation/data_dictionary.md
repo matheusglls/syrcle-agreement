@@ -98,7 +98,7 @@ Meaning of every column in the shared data files. Updated whenever a file is add
 | `data/processed/04_pairs.csv` | `names_to_check` | Authors with the same last name and first initial in both reviews |
 | `data/processed/04_pairs.csv` | `n_primary` | Number of references in common that may be primary animal studies |
 | `data/manual/04_topic_decisions.csv` | `pair_id` | Identifier of the pair |
-| `data/manual/04_topic_decisions.csv` | `decision` | Possible (the reviews could include the same study), Different topics, or To check (decision undone). If a pair appears twice, the last decision counts |
+| `data/manual/04_topic_decisions.csv` | `decision` | Possible (the reviews could include the same study), No study in common, or To check (decision undone). If a pair appears twice, the last decision counts |
 | `data/manual/04_topic_decisions.csv` | `reviewer` | Initials of the reviewer |
 | `data/manual/04_topic_decisions.csv` | `decided_at` | Date and time of the decision |
 | `data/manual/05_pair_decisions.csv` | `pair_id` | Identifier of the pair |

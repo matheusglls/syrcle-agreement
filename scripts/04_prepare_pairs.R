@@ -94,4 +94,4 @@ write_csv(references, "data/processed/04_shared_references.csv", na = "")
 write_csv(result,     "data/processed/04_pairs.csv", na = "")
 
 message(nrow(result), " pairs. ", sum(result$n_primary > 0), " share a possible primary study and ",
-        sum(result$n_primary == 0), " need the check by title.")
+        sum(result$n_primary == 0), " go to the first check.")

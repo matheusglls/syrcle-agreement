@@ -1,6 +1,6 @@
-# App | Quick check of the pairs by title (protocol, section 4.5)
+# App | First check of the pairs (protocol, section 4.5)
 # Only for pairs that share no reference that looks like a primary animal study.
-# Question: could these two reviews have included the same study?
+# The two articles are compared. Question: could they have included the same study?
 # Each decision is saved at once in data/manual/04_topic_decisions.csv.
 
 library(shiny)      # app
@@ -55,24 +55,24 @@ review_card <- function(review) {
 }
 
 ui <- page_fluid(
-  title = "Check by title",
+  title = "First check of the pairs",
   theme = bs_theme(primary = "#8c1515", base_font = font_collection("Source Sans 3", "Helvetica Neue", "Arial", "sans-serif")),
   tags$script(HTML("document.addEventListener('keydown', function(e) {
-    var b = {'1': 'possible', '2': 'different'}[e.key];
+    var b = {'1': 'possible', '2': 'none'}[e.key];
     if (b && !e.repeat) document.getElementById(b).click();
   });")),
   div(style = "max-width: 1000px; margin: 2rem auto;",
     h3("Could these two reviews have included the same study?"),
     uiOutput("progress"),
-    selectInput("show", NULL, c("To check", "Possible", "Different topics", "All")),
+    selectInput("show", NULL, c("To check", "Possible", "No study in common", "All")),
     div(class = "d-flex gap-2 my-3",
       actionButton("possible", "Possible (1)", class = "btn-success"),
-      actionButton("different", "Different topics (2)", class = "btn-primary"),
+      actionButton("none", "No study in common (2)", class = "btn-primary"),
       actionButton("undo", "Undo last", class = "btn-link ms-auto"),
       actionButton("back", "Back", class = "btn-link"),
       actionButton("skip", "Next", class = "btn-link")),
     uiOutput("pair"),
-    p(class = "text-muted mt-3", "If in doubt, choose Possible. The pair will be checked in the articles."))
+    p(class = "text-muted mt-3", "If in doubt, choose Possible. The pair will be checked again when the judgments are recorded."))
 )
 
 server <- function(input, output, session) {
@@ -103,7 +103,7 @@ server <- function(input, output, session) {
     if (id %in% shown()$pair_id) move(1)     # the pair stayed in this group
   }
   observeEvent(input$possible, save("Possible"))
-  observeEvent(input$different, save("Different topics"))
+  observeEvent(input$none, save("No study in common"))
   observeEvent(input$undo, {                 # the pair goes back to the list
     req(last())
     write(last(), "To check")
@@ -113,7 +113,7 @@ server <- function(input, output, session) {
   output$progress <- renderUI({
     d <- filter(decisions(), decision != "To check", pair_id %in% pairs$pair_id)
     tagList(p(class = "mb-1", strong(nrow(pairs) - nrow(d)), " left. ", sum(d$decision == "Possible"), " possible, ",
-              sum(d$decision == "Different topics"), " with different topics."),
+              sum(d$decision == "No study in common"), " with no study in common."),
             div(class = "progress mb-3", style = "height: 8px;",
                 div(class = "progress-bar", style = paste0("width:", 100 * nrow(d) / nrow(pairs), "%"))))
   })
